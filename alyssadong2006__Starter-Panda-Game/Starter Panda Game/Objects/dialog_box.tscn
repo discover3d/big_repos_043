@@ -1,0 +1,235 @@
+[gd_scene load_steps=14 format=3 uid="uid://e8mq3wc0qv2f"]
+
+[ext_resource type="Script" path="res://Objects/dialog_box.gd" id="1_1mqdu"]
+[ext_resource type="Texture2D" uid="uid://cdqoiktrrwvm6" path="res://Assets/dialog box.png" id="1_g486g"]
+[ext_resource type="FontFile" uid="uid://jkul05a07555" path="res://Assets/Nice Sugar.ttf" id="2_ybmxq"]
+
+[sub_resource type="Animation" id="Animation_6tacs"]
+resource_name = "BodyAnimation"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_nqusu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_buy5t"]
+_data = {
+"BodyAnimation": SubResource("Animation_6tacs"),
+"RESET": SubResource("Animation_nqusu")
+}
+
+[sub_resource type="Animation" id="Animation_gxhuv"]
+resource_name = "PressSpacebar"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.09, 1.09), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0v7kj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.09, 1.09)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m3q76"]
+_data = {
+"PressSpacebar": SubResource("Animation_gxhuv"),
+"RESET": SubResource("Animation_0v7kj")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t6w7a"]
+animation = &"PressSpacebar"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yp8aq"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qrubw"]
+states/PressSpacebar/node = SubResource("AnimationNodeAnimation_t6w7a")
+states/PressSpacebar/position = Vector2(367, 100)
+transitions = ["Start", "PressSpacebar", SubResource("AnimationNodeStateMachineTransition_yp8aq")]
+
+[sub_resource type="AnimationNodeStateMachinePlayback" id="AnimationNodeStateMachinePlayback_wd2cc"]
+
+[node name="Dialog box" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -312.813
+offset_top = -223.678
+offset_right = -312.813
+offset_bottom = -223.678
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1mqdu")
+
+[node name="Body_NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.76
+anchor_top = 0.582
+anchor_right = 0.76
+anchor_bottom = 0.582
+offset_left = -528.527
+offset_top = -110.18
+offset_right = 528.473
+offset_bottom = 109.82
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_g486g")
+
+[node name="MarginContainer" type="MarginContainer" parent="Body_NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.498
+anchor_top = 0.5
+anchor_right = 0.498
+anchor_bottom = 0.5
+offset_left = -473.386
+offset_top = -69.0
+offset_right = 577.614
+offset_bottom = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="Body_Label" type="Label" parent="Body_NinePatchRect/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_ybmxq")
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+visible_characters = 0
+visible_ratio = 0.39684
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Body_NinePatchRect/MarginContainer/Body_Label"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_ybmxq")
+theme_override_font_sizes/normal_font_size = 28
+text = "testing for text"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Body_AnimationPlayer" type="AnimationPlayer" parent="Body_NinePatchRect/MarginContainer/Body_Label/RichTextLabel"]
+libraries = {
+"": SubResource("AnimationLibrary_buy5t")
+}
+
+[node name="Speaker_NinePatchRect" type="NinePatchRect" parent="Body_NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.051
+anchor_top = 0.023
+anchor_right = 0.051
+anchor_bottom = 0.023
+offset_left = -82.354
+offset_top = -22.06
+offset_right = 82.646
+offset_bottom = 21.94
+texture = ExtResource("1_g486g")
+
+[node name="Speaker_Label" type="Label" parent="Body_NinePatchRect/Speaker_NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 7.0
+offset_right = -22.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ybmxq")
+theme_override_font_sizes/font_size = 20
+text = "Speaker"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacebar_NinePatchRect" type="NinePatchRect" parent="Body_NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.865
+anchor_top = 0.902
+anchor_right = 0.865
+anchor_bottom = 0.902
+offset_left = -70.4384
+offset_top = -18.6675
+offset_right = 147.562
+offset_bottom = 25.3325
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("1_g486g")
+
+[node name="Spacebar_Label" type="Label" parent="Body_NinePatchRect/Spacebar_NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.914
+anchor_bottom = 0.519
+offset_left = -0.0193787
+offset_top = 2.89342
+offset_right = 18.7286
+offset_bottom = 24.0574
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ybmxq")
+theme_override_font_sizes/font_size = 20
+text = "Press Spacebar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacebar_AnimationPlayer" type="AnimationPlayer" parent="Body_NinePatchRect/Spacebar_NinePatchRect"]
+libraries = {
+"": SubResource("AnimationLibrary_m3q76")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="Body_NinePatchRect/Spacebar_NinePatchRect"]
+tree_root = SubResource("AnimationNodeStateMachine_qrubw")
+anim_player = NodePath("../Spacebar_AnimationPlayer")
+parameters/playback = SubResource("AnimationNodeStateMachinePlayback_wd2cc")

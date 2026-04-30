@@ -1,0 +1,397 @@
+{
+	"reset":
+	{
+		"game":
+		{
+			"reset_game": ""
+		}
+	},
+	"help":
+	{
+		"open_help_panel": ""
+	},
+	"list":
+	{
+		"fruit":
+		{
+			"open_fruit_list": "",
+			"odd":
+			{
+				"open_weight_list": ""
+			},
+			"value":
+			{
+				"open_fruit_score_panel": ""
+			}
+		},
+		"prop":
+		{
+			"open_prop_list": ""
+		},
+		"rule":
+		{
+			"open_compound_list": ""
+		},
+		"mode":
+		{
+			"open_mode_list": ""
+		}
+	},
+	"enable":
+	{
+		"timer":
+		{
+			"open_game_timer": ""
+		},
+		"winning condition":
+		{
+			"set_winning_condition": ""
+		},
+		"music": 
+		{
+			"enable_music": ""
+		}
+	},
+	"disable":
+	{
+		"timer":
+		{
+			"close_game_timer": ""
+		},
+		"winning condition":
+		{
+			"close_winning_condition": ""
+		},
+		"music":
+		{
+			"mute_music": ""
+		},
+		"drop":
+		{
+			"multiple":
+			{
+				"disable_drop_more_object": ""
+			}
+		}
+	},
+	"increase":
+	{
+		"fruit":
+		{
+			"odd":
+			{
+				"increase_fruit_odd": ""
+			},
+			"size":
+			{
+				"increase_fruit_size": ""
+			}
+		},
+		"bomb":
+		{
+			"increase_bomb_count": "",
+			"odd":
+			{
+				"increase_bomb_odd": ""
+			}
+		},
+		"freeze":
+		{
+			"increase_freeze_count": "",
+			"power":
+			{
+				"increase_freeze_power": ""
+			}
+		},
+		"lightning":
+		{
+			"increase_lightning_count": "",
+			"power":
+			{
+				"increase_lightning_power": ""
+			}
+		},
+		"swap card":
+		{
+			"increase_swap_card_count": ""
+		},
+		"death line":
+		{
+			"increase_death_line": ""
+		},
+		"timer":
+		{
+			"increase_game_timer": ""
+		},
+		"prop":
+		{
+			"add_prop_count": ""
+		}
+	},
+	"decrease":
+	{
+		"fruit":
+		{
+			"odd":
+			{
+				"decrease_fruit_odd": ""
+			},
+			"size":
+			{
+				"decrease_fruit_size": ""
+			}
+		},
+		"bomb":
+		{
+			"reduce_bomb_count": "",
+			"odd":
+			{
+				"decrease_bomb_odd": ""
+			}
+		},
+		"swap card":
+		{
+			"reduce_swap_card_count": ""
+		},
+		"freeze":
+		{
+			"reduce_freeze_count": "",
+			"power":
+			{
+				"decrease_freeze_power": ""
+			}
+		},
+		"lightning":
+		{
+			"reduce_lightning_count": "",
+			"power":
+			{
+				"decrease_lightning_power": ""
+			}
+		},
+		"death line":
+		{
+			"decrease_death_line": ""
+		},
+		"timer":
+		{
+			"decrease_game_timer": ""
+		},
+		"prop":
+		{
+			"reduce_prop_count": ""
+		}
+	},
+	"change background":
+	{
+		"args":
+		{
+			"background_operation": ""
+		}
+	},
+	"set":
+	{
+		"prop":
+		{
+			"set_prop_count": "",
+			"skin":
+			{
+				"open_prop_list": ""
+			}
+		},
+		"object":
+		{
+			"skin":
+			{
+				"open_fruit_list": ""
+			},
+			"value":
+			{
+				"open_fruit_score_panel": ""
+			}
+		},
+		"skin":
+		{
+			"open_fruit_list": ""
+		},
+		"winning condition":
+		{
+			"set_winning_condition": ""
+		},
+		"timer":
+		{
+			"set_game_timer": ""
+		},
+		"fruit":
+		{
+			"odd":
+			{
+				"set_fruit_odd": ""
+			},
+			"size":
+			{
+				"set_fruit_size": ""
+			},
+			"value":
+			{
+				"open_fruit_score_panel": ""
+			}
+		},
+		"bomb":
+		{
+			"set_bomb_count": "",
+			"odd":
+			{
+				"set_bomb_odd": ""
+			}
+		},
+		"swap card":
+		{
+			"set_swap_card_count": "",
+			"odd":
+			{
+				"set_swap_card_odd": ""
+			}
+		},
+		"freeze":
+		{
+			"set_freeze_count": "",
+			"odd":
+			{
+				"set_freeze_odd": ""
+			}
+		},
+		"lightning":
+		{
+			"set_lightning_count": "",
+			"odd":
+			{
+				"set_lightning_odd": ""
+			}
+		},
+		"mode":
+		{
+			"set_game_mode": ""
+		}
+	},
+	"change":
+	{
+		"skin":
+		{
+			"change_skin": ""
+		},
+		"background":
+		{
+			"music":
+			{
+				"chang_music": ""
+			},
+			"image":
+			{
+				"chang_background": ""
+			}
+		}
+	},
+	"drop":
+	{
+		"fruit":
+		{
+			"change_drop_count": ""
+		}
+	},
+	"add":
+	{
+		"fruit":
+		{
+			"add_obj_in_refresh_pool": ""
+		},
+		"prop":
+		{
+			"add_prop_count": ""
+		},
+		"lightning":
+		{
+			"increase_lightning_count": "",
+			"odd":
+			{
+				"add_lightning_in_refresh_pool": ""
+			}
+		},
+		"freeze":
+		{
+			"increase_freeze_count": "",
+			"odd":
+			{
+				"add_freeze_in_refresh_pool": ""
+			}
+		},
+		"bomb":
+		{
+			"increase_bomb_count": "",
+			"odd":
+			{
+				"add_bomb_in_refresh_pool": ""
+			}
+		},
+		"swap card":
+		{
+			"increase_swap_card_count": ""
+		}
+	},
+	"delete":
+	{
+		"fruit":
+		{
+			"remove_obj_in_refresh_pool": ""
+		},
+		"prop":
+		{
+			"delete_all_prop": ""
+		},
+		"lightning":
+		{
+			"reduce_lightning_count": "",
+			"odd":
+			{
+				"remove_lightning_in_refresh_pool": ""
+			}
+		},
+		"freeze":
+		{
+			"reduce_freeze_count": "",
+			"odd":
+			{
+				"remove_freeze_in_refresh_pool": ""
+			}
+		},
+		"bomb":
+		{
+			"reduce_bomb_count": "",
+			"odd":
+			{
+				"remove_bomb_in_refresh_pool": ""
+			}
+		},
+		"swap card":
+		{
+			"reduce_swap_card_count": ""
+		}
+	},
+	"custmize":
+	{
+		"rule":
+		{
+			"open_compound_list": ""
+		}
+	},
+	"more":
+	{
+		"fruit":
+		{
+			"odd":
+			{
+				"open_weight_list": ""
+			}
+		}
+	}
+}

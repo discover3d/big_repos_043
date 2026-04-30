@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c44oa1sgwaj86"]
+
+[ext_resource type="Shader" path="res://shell_demo_scenes/pine_forest/pine_forest.gdshader" id="1_t22x6"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_t22x6")
+shader_parameter/albedo = null
+shader_parameter/shell_index = 1
+shader_parameter/shell_count = 2
+shader_parameter/shell_spacing = 0.01
+shader_parameter/shell_spacing_attenuation = 1.0
+shader_parameter/density = 32.0
+shader_parameter/noise_min = 0.0
+shader_parameter/noise_max = 1.0

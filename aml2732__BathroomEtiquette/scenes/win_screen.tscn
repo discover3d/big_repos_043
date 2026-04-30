@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3 uid="uid://diyk8m6ng7ock"]
+
+[ext_resource type="Texture2D" uid="uid://dutml3ytbbhys" path="res://assets/win_failed_states.png" id="1_8qd7l"]
+[ext_resource type="Script" path="res://scripts/state_screen.gd" id="1_f761g"]
+[ext_resource type="Texture2D" uid="uid://byvc2w62a4dfo" path="res://assets/paused.png" id="2_rqdqj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7is3"]
+atlas = ExtResource("2_rqdqj")
+region = Rect2(8.5, 3, 898, 249)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r87yi"]
+atlas = ExtResource("1_8qd7l")
+region = Rect2(9.5, 213, 684, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvylk"]
+atlas = ExtResource("1_8qd7l")
+region = Rect2(12.5, 0, 590, 207)
+
+[node name="state_screen" type="Node2D"]
+process_mode = 3
+z_index = 1
+script = ExtResource("1_f761g")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1024, 876)
+offset_left = -4.0
+offset_top = -46.0
+offset_right = 1020.0
+offset_bottom = 830.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.533333)
+
+[node name="PausedIconography" type="Sprite2D" parent="."]
+position = Vector2(543, 212)
+texture = SubResource("AtlasTexture_g7is3")
+
+[node name="FailIconography" type="Sprite2D" parent="."]
+position = Vector2(571, 215)
+texture = SubResource("AtlasTexture_r87yi")
+
+[node name="WinIconography" type="Sprite2D" parent="."]
+position = Vector2(544, 206)
+texture = SubResource("AtlasTexture_mvylk")
+
+[node name="ButtonContainers" type="VBoxContainer" parent="."]
+process_mode = 3
+custom_minimum_size = Vector2(200, 200)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 472.0
+offset_top = 336.0
+offset_right = 672.0
+offset_bottom = 536.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="BackToMainMenu" type="Button" parent="ButtonContainers"]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="ToNextLevel" type="Button" parent="ButtonContainers"]
+layout_mode = 2
+text = "Next Level"
+
+[node name="Retry" type="Button" parent="ButtonContainers"]
+layout_mode = 2
+text = "Retry"
+
+[node name="Resume" type="Button" parent="ButtonContainers"]
+layout_mode = 2
+text = "Resume"
+
+[node name="LastLevelNote" type="Label" parent="ButtonContainers"]
+layout_mode = 2
+text = "You've completed the final level! Congrats!"
+horizontal_alignment = 1
+autowrap_mode = 2

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Feeling.mp3-2099a4fff3a339bfe2eb13c4f62dc064.mp3str"
+
+[deps]
+
+source_file="res://Res/Music/Feeling.mp3"
+dest_files=[ "res://.import/Feeling.mp3-2099a4fff3a339bfe2eb13c4f62dc064.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Res/Images/Icon/图片相册.png" type="Texture" id=1]
+[ext_resource path="res://Res/Images/Icon/AI对话框.png" type="Texture" id=2]
+[ext_resource path="res://Res/Font/arial.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://Res/Images/Icon/671ca5b0eb411249dc9110f18fc4ebf.png" type="Texture" id=4]
+[ext_resource path="res://Res/Scripts/AI/ImgFunc.gd" type="Script" id=5]
+[ext_resource path="res://Res/Images/Icon/音乐娱乐.png" type="Texture" id=6]
+[ext_resource path="res://Res/Images/Icon/btn_photo.png" type="Texture" id=7]
+[ext_resource path="res://Res/Images/Icon/btn_camera.png" type="Texture" id=8]
+
+[sub_resource type="DynamicFont" id=1]
+size = 40
+use_filter = true
+font_data = ExtResource( 3 )
+
+[node name="ImgFunc" type="VBoxContainer"]
+margin_right = 1080.0
+margin_bottom = 300.0
+size_flags_vertical = 2
+script = ExtResource( 5 )
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="."]
+margin_right = 1080.0
+margin_bottom = 400.0
+rect_min_size = Vector2( 0, 400 )
+texture = ExtResource( 2 )
+region_rect = Rect2( 0, 0, 150, 34 )
+patch_margin_left = 9
+patch_margin_top = 22
+patch_margin_right = 10
+patch_margin_bottom = 23
+
+[node name="Label" type="Label" parent="NinePatchRect2"]
+modulate = Color( 0, 0, 0, 1 )
+anchor_left = 0.0277778
+anchor_top = 0.05
+anchor_right = 0.551852
+anchor_bottom = 0.2
+custom_fonts/font = SubResource( 1 )
+text = "Please upload an image to create."
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="TextureRect2" type="TextureRect" parent="NinePatchRect2"]
+self_modulate = Color( 0.913725, 0.87451, 0.87451, 1 )
+anchor_left = 0.0305556
+anchor_top = 0.2375
+anchor_right = 0.971296
+anchor_bottom = 0.2475
+texture = ExtResource( 4 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="bg4" type="TextureRect" parent="NinePatchRect2"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -470.5
+margin_top = 105.0
+margin_right = 468.5
+margin_bottom = 288.0
+texture = ExtResource( 2 )
+expand = true
+
+[node name="bg3" type="TextureRect" parent="NinePatchRect2/bg4"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 107.5
+margin_top = -5.0
+margin_right = -102.5
+margin_bottom = 107.0
+texture = ExtResource( 1 )
+expand = true
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect2/bg4/bg3"]
+margin_left = 24.0
+margin_top = -18.0
+margin_right = 358.0
+margin_bottom = 316.0
+texture = ExtResource( 8 )
+
+[node name="TextureRect2" type="TextureRect" parent="NinePatchRect2/bg4/bg3"]
+margin_left = 397.0
+margin_top = -21.0
+margin_right = 731.0
+margin_bottom = 313.0
+texture = ExtResource( 7 )
+
+[node name="Button" type="Button" parent="NinePatchRect2/bg4/bg3"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 63.5
+margin_top = -133.5
+margin_right = 344.5
+margin_bottom = 129.5
+
+[node name="bg4" type="TextureRect" parent="NinePatchRect2/bg4"]
+visible = false
+margin_left = 383.5
+margin_top = 37.0
+margin_right = 583.5
+margin_bottom = 237.0
+texture = ExtResource( 6 )
+
+[node name="Button" type="Button" parent="NinePatchRect2/bg4/bg4"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -138.0
+margin_top = -132.0
+margin_right = 143.0
+margin_bottom = 131.0

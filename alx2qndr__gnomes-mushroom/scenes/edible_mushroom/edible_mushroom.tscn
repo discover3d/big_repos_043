@@ -1,0 +1,102 @@
+[gd_scene load_steps=10 format=3 uid="uid://3m8mchaqagy6"]
+
+[ext_resource type="Script" path="res://scenes/edible_mushroom/edible_mushroom.gd" id="1_8fq85"]
+[ext_resource type="PackedScene" uid="uid://rr8tcqyv6ld4" path="res://assets/models/edible_mushroom.blend" id="2_54swk"]
+[ext_resource type="Texture2D" uid="uid://bgo8p1y4r1n8d" path="res://assets/images/textures/edible_mushroom.png" id="3_bi4g5"]
+
+[sub_resource type="Animation" id="Animation_cmlxu"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.2, 1.2, 1.2), Vector3(0.8, 0.8, 0.8), Vector3(1.4, 1.4, 1.4), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(6.28319, 0, 12.5664)]
+}
+
+[sub_resource type="Animation" id="Animation_bc2mc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lr8bw"]
+_data = {
+"Idle": SubResource("Animation_cmlxu"),
+"RESET": SubResource("Animation_bc2mc")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d6ij7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brp5x"]
+cull_mode = 1
+shading_mode = 0
+grow = true
+grow_amount = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywia1"]
+shading_mode = 0
+albedo_texture = ExtResource("3_bi4g5")
+
+[node name="EdibleMushroom" type="Area3D"]
+script = ExtResource("1_8fq85")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_lr8bw")
+}
+autoplay = "Idle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_d6ij7")
+
+[node name="Model" parent="." instance=ExtResource("2_54swk")]
+
+[node name="Sphere" parent="Model" index="0"]
+material_overlay = SubResource("StandardMaterial3D_brp5x")
+surface_material_override/0 = SubResource("StandardMaterial3D_ywia1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Model"]

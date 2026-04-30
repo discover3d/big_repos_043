@@ -1,0 +1,23 @@
+[gd_resource type="Environment" load_steps=3 format=3 uid="uid://chtv0or56lj5u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hxia6"]
+
+[sub_resource type="Sky" id="Sky_8ms2p"]
+sky_material = SubResource("ProceduralSkyMaterial_hxia6")
+
+[resource]
+background_mode = 1
+sky = SubResource("Sky_8ms2p")
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.4, 0.4, 1)
+ambient_light_sky_contribution = 0.25
+tonemap_mode = 2
+ssao_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.95
+fog_depth_curve = 0.375
+fog_depth_begin = 0.1
+fog_depth_end = 30.0
+volumetric_fog_enabled = true
+adjustment_enabled = true

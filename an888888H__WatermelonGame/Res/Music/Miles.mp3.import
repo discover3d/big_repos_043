@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Miles.mp3-d2717b8556d0bcb6aa884e054d0b994a.mp3str"
+
+[deps]
+
+source_file="res://Res/Music/Miles.mp3"
+dest_files=[ "res://.import/Miles.mp3-d2717b8556d0bcb6aa884e054d0b994a.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

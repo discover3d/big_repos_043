@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Illum.mp3-9db88fa3e7a98f552814c8c3cd8a8604.mp3str"
+
+[deps]
+
+source_file="res://Res/Music/Illum.mp3"
+dest_files=[ "res://.import/Illum.mp3-9db88fa3e7a98f552814c8c3cd8a8604.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,17 @@
+[config]
+name="GodotPlugin_Ios"
+binary="libGodotPlugin_Ios.xcframework"
+
+initialization="godot_plugin_ios_init"
+deinitialization="godot_plugin_ios_deinit"
+
+[dependencies]
+linked=[]
+embedded=[]
+system=[]
+
+capabilities=[]
+
+files=[]
+
+[plist]

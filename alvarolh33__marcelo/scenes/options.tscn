@@ -1,0 +1,98 @@
+[gd_scene load_steps=5 format=3 uid="uid://p5quy5cl0nlg"]
+
+[ext_resource type="Script" path="res://scripts/options.gd" id="1_gg6jm"]
+[ext_resource type="Texture2D" uid="uid://ck7dyq4wenuh1" path="res://gfx/ui/gui/background3.png" id="2_5ywi5"]
+[ext_resource type="Texture2D" uid="uid://dstrgdyjjnbja" path="res://gfx/ui/buttons/buttons_1x.png" id="2_wpypr"]
+[ext_resource type="Theme" uid="uid://chvahglekuifq" path="res://gui_theme.tres" id="3_75l08"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gg6jm")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.443137, 0.286275, 0.32549, 0.85098)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6.4, 3.6)
+texture = ExtResource("2_5ywi5")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 29.0
+offset_right = 307.0
+offset_bottom = 174.0
+scale = Vector2(0.6, 0.6)
+
+[node name="Volume" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 35.0
+offset_right = 82.0
+offset_bottom = 58.0
+theme = ExtResource("3_75l08")
+text = "Volume"
+
+[node name="Volume Bar" type="HSlider" parent="Control/Volume"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 4.0
+offset_right = 212.0
+offset_bottom = 20.0
+theme = ExtResource("3_75l08")
+value = 50.0
+ticks_on_borders = true
+
+[node name="Graphics" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 71.0
+offset_right = 93.0
+offset_bottom = 94.0
+theme = ExtResource("3_75l08")
+text = "Graphics"
+
+[node name="Graphics Option" type="OptionButton" parent="Control/Graphics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.15942
+anchor_top = 0.217391
+anchor_right = 1.81159
+anchor_bottom = 1.08696
+offset_left = -0.999985
+offset_top = -6.99999
+offset_right = 63.0003
+offset_bottom = 3.99992
+alignment = 1
+item_count = 3
+selected = 0
+popup/item_0/text = "High"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Low"
+popup/item_2/id = 2
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 120.0
+offset_right = 32.0
+offset_bottom = 136.0
+
+[node name="Cross" type="Sprite2D" parent="Back"]
+position = Vector2(8, 8)
+scale = Vector2(2, 2)
+texture = ExtResource("2_wpypr")
+hframes = 16
+vframes = 2
+frame = 11
+
+[connection signal="pressed" from="Back" to="." method="_on_return_to_menu_pressed"]

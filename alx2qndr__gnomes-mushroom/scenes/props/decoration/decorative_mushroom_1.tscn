@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://vixj4t13ec0x"]
+
+[ext_resource type="PackedScene" uid="uid://clk1c6bk3w1c5" path="res://assets/models/decorative_mushroom_1.blend" id="1_l4jqj"]
+[ext_resource type="Texture2D" uid="uid://df01h6vuyqm2l" path="res://assets/images/textures/decorative_mushroom_1_albedo.png" id="2_hmgrd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrwk0"]
+shading_mode = 0
+albedo_texture = ExtResource("2_hmgrd")
+
+[node name="DecorativeMushroom1" instance=ExtResource("1_l4jqj")]
+
+[node name="Sphere" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_vrwk0")

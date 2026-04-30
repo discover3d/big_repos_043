@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://crp233bwvsh"]
+
+[ext_resource type="Texture2D" uid="uid://bpy0ht7gdcplf" path="res://assets/feedback_graphics.png" id="1_lpi8j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tvaq"]
+atlas = ExtResource("1_lpi8j")
+region = Rect2(271, 32, 212, 203)
+
+[node name="bad_selection" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1024, 768)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 1028.0
+offset_bottom = 774.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.247059)
+
+[node name="X" type="Sprite2D" parent="."]
+position = Vector2(507, 353)
+scale = Vector2(1.52674, 1.64545)
+texture = SubResource("AtlasTexture_6tvaq")

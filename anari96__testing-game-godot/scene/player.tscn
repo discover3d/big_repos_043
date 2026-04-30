@@ -1,0 +1,689 @@
+[gd_scene load_steps=42 format=3 uid="uid://3eofywvhdde3"]
+
+[ext_resource type="Script" path="res://script/player.gd" id="1_kwt2y"]
+[ext_resource type="Script" path="res://script/player_component/component.gd" id="2_j4fmf"]
+[ext_resource type="Script" path="res://script/player_component/hand.gd" id="2_qnd4h"]
+[ext_resource type="Script" path="res://script/player_component/move.gd" id="3_0j3ka"]
+[ext_resource type="AnimationLibrary" uid="uid://ea7ktxjbrrts" path="res://animation/camera/camera.res" id="3_am4lt"]
+[ext_resource type="Script" path="res://script/player/weapon_raycast.gd" id="3_kavw8"]
+[ext_resource type="Script" path="res://script/player_component/health.gd" id="4_j1cpd"]
+[ext_resource type="PackedScene" uid="uid://dx286dmvsdwgh" path="res://scene/weapon/weapon_autogun.tscn" id="5_6xrrl"]
+[ext_resource type="Script" path="res://script/player_component/stamina.gd" id="5_jv5rv"]
+[ext_resource type="PackedScene" uid="uid://b6y0k8gigfejf" path="res://scene/weapon/weapon_sword.tscn" id="7_nxhly"]
+[ext_resource type="Script" path="res://script/player_component/wall_detector.gd" id="9_jc8q5"]
+[ext_resource type="Script" path="res://script/player_component/dash.gd" id="10_6ihn3"]
+[ext_resource type="Script" path="res://script/player_component/mantling.gd" id="11_27xkv"]
+[ext_resource type="Script" path="res://script/player_component/view_roll.gd" id="12_2y42i"]
+[ext_resource type="Script" path="res://script/player_component/crouch.gd" id="15_iyrvt"]
+[ext_resource type="Script" path="res://script/pause_menu.gd" id="15_sh7ij"]
+[ext_resource type="Script" path="res://script/player_component/camera_shake.gd" id="17_fce2e"]
+[ext_resource type="Script" path="res://script/player_component/camera_movement.gd" id="19_2io21"]
+[ext_resource type="Script" path="res://script/player_component/interaction.gd" id="20_myqlk"]
+[ext_resource type="Script" path="res://script/dialogue_menu.gd" id="22_i3ix5"]
+[ext_resource type="Script" path="res://script/menu/item_notification.gd" id="22_rfh2k"]
+[ext_resource type="Script" path="res://script/menu/dialogue_list.gd" id="22_ukal8"]
+[ext_resource type="Script" path="res://script/menu/item_list.gd" id="22_x0hvi"]
+[ext_resource type="FontFile" uid="uid://bkxuiruf7p1ho" path="res://font/Kenney High Square.ttf" id="23_1jpbn"]
+[ext_resource type="Script" path="res://script/menu/text.gd" id="23_4fxbh"]
+[ext_resource type="Script" path="res://script/menu/subtitle_container.gd" id="24_dxb5o"]
+[ext_resource type="Material" uid="uid://va2dw1t5lvqs" path="res://material/camera/retro_psx.tres" id="25_inppl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_id44n"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="Animation" id="Animation_11aek"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StandingCollision:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.55, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fehoi"]
+resource_name = "crouch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StandingCollision:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.8, 1.1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StandingCollision:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.550059, 0), Vector3(0, 0.190445, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ef2mq"]
+_data = {
+"RESET": SubResource("Animation_11aek"),
+"crouch": SubResource("Animation_fehoi")
+}
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c8fxr"]
+
+[sub_resource type="Theme" id="Theme_afyd5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_703w7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3qbm"]
+bg_color = Color(0.835294, 0.407843, 0.180392, 1)
+border_width_bottom = 2
+border_color = Color(0.707449, 0.32966, 0.12141, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_j7373"]
+font = ExtResource("23_1jpbn")
+font_size = 23
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6inq4"]
+bg_color = Color(0, 0, 0, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 0.270588)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ry103"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3yx6p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8k0ok"]
+bg_color = Color(0.788235, 0.141176, 0.27451, 1)
+border_width_bottom = 4
+border_color = Color(0.673302, 0.104201, 0.226061, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5t81f"]
+bg_color = Color(0.054902, 0.054902, 0.054902, 0.54902)
+
+[node name="player" type="CharacterBody3D" node_paths=PackedStringArray("health") groups=["player"]]
+collision_layer = 10
+script = ExtResource("1_kwt2y")
+health = NodePath("component/health")
+
+[node name="StandingCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_id44n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ef2mq")
+}
+
+[node name="head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head"]
+current = true
+far = 1000.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="head/Camera3D"]
+libraries = {
+"": ExtResource("3_am4lt")
+}
+
+[node name="SpotLight3D" type="SpotLight3D" parent="head/Camera3D"]
+light_energy = 0.5
+spot_range = 26.9957
+spot_angle = 61.2662
+
+[node name="WeaponRaycast" type="RayCast3D" parent="head/Camera3D"]
+target_position = Vector3(0, 0, -80)
+hit_back_faces = false
+script = ExtResource("3_kavw8")
+
+[node name="hand" type="Node3D" parent="head" node_paths=PackedStringArray("player", "stamina", "movement", "camera_raycast", "parry_timer")]
+script = ExtResource("2_qnd4h")
+player = NodePath("../..")
+stamina = NodePath("../../component/stamina")
+movement = NodePath("../../component/move")
+camera_raycast = NodePath("../Camera3D/WeaponRaycast")
+parry_timer = NodePath("../../component/health/ParryTimer")
+
+[node name="WeaponSword" parent="head/hand" instance=ExtResource("7_nxhly")]
+
+[node name="WeaponAutoGun" parent="head/hand" instance=ExtResource("5_6xrrl")]
+
+[node name="InteractRaycast" type="RayCast3D" parent="head"]
+visible = false
+target_position = Vector3(0, 0, -2)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="PickupMarker" type="Marker3D" parent="head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.45001)
+visible = false
+
+[node name="GrappleRaycast" type="RayCast3D" parent="head"]
+visible = false
+target_position = Vector3(0, 0, -20)
+
+[node name="component" type="Node3D" parent="."]
+script = ExtResource("2_j4fmf")
+
+[node name="move" type="Node3D" parent="component" node_paths=PackedStringArray("wall_detector", "crouch_component", "screen_shake_component", "camera_animation_player", "camera_movement_component", "crouch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.763843, 0)
+script = ExtResource("3_0j3ka")
+wall_detector = NodePath("../WallDetector")
+crouch_component = NodePath("../crouch")
+screen_shake_component = NodePath("../CameraShake")
+camera_animation_player = NodePath("../../head/Camera3D/AnimationPlayer")
+camera_movement_component = NodePath("../CameraMovement")
+crouch = NodePath("../crouch")
+
+[node name="Timer" type="Timer" parent="component/move"]
+wait_time = 0.2
+one_shot = true
+
+[node name="health" type="Node3D" parent="component" node_paths=PackedStringArray("camera_animation_player", "health_bar", "delta_bar", "timer", "parry_timer", "fade_out_timer", "camera_shake_component", "stamina")]
+script = ExtResource("4_j1cpd")
+camera_animation_player = NodePath("../../head/Camera3D/AnimationPlayer")
+health_bar = NodePath("../../UserInterface/ui/HealthBar")
+delta_bar = NodePath("../../UserInterface/ui/HealthBar/DeltaBar")
+timer = NodePath("../../UserInterface/ui/HealthBar/Timer")
+parry_timer = NodePath("ParryTimer")
+fade_out_timer = NodePath("../../UserInterface/ui/HealthBar/FadeOutTimer")
+camera_shake_component = NodePath("../CameraShake")
+stamina = NodePath("../stamina")
+
+[node name="ParryTimer" type="Timer" parent="component/health"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stamina" type="Node3D" parent="component" node_paths=PackedStringArray("stamina_bar", "delta_bar", "timer", "fade_out_timer")]
+script = ExtResource("5_jv5rv")
+stamina_bar = NodePath("../../UserInterface/ui/StaminaBar")
+delta_bar = NodePath("../../UserInterface/ui/StaminaBar/DeltaBar")
+timer = NodePath("../../UserInterface/ui/StaminaBar/Timer")
+fade_out_timer = NodePath("../../UserInterface/ui/StaminaBar/FadeOutTimer")
+
+[node name="Timer" type="Timer" parent="component/stamina"]
+wait_time = 0.8
+one_shot = true
+
+[node name="WallDetector" type="Node3D" parent="component"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70202, 0)
+visible = false
+script = ExtResource("9_jc8q5")
+
+[node name="RayCast3D" type="RayCast3D" parent="component/WallDetector"]
+target_position = Vector3(0, 0, -1.5)
+
+[node name="RayCast3D2" type="RayCast3D" parent="component/WallDetector"]
+target_position = Vector3(0, 0, 1.5)
+
+[node name="RayCast3D3" type="RayCast3D" parent="component/WallDetector"]
+target_position = Vector3(1.5, 0, 0)
+
+[node name="RayCast3D4" type="RayCast3D" parent="component/WallDetector"]
+target_position = Vector3(-1.5, 0, 0)
+
+[node name="dash" type="Node3D" parent="component" node_paths=PackedStringArray("move_component", "camera_animation_player", "stamina", "health")]
+script = ExtResource("10_6ihn3")
+move_component = NodePath("../move")
+camera_animation_player = NodePath("../../head/Camera3D/AnimationPlayer")
+stamina = NodePath("../stamina")
+health = NodePath("../health")
+
+[node name="Timer" type="Timer" parent="component/dash"]
+wait_time = 0.05
+one_shot = true
+
+[node name="invisibilityTimer" type="Timer" parent="component/dash"]
+wait_time = 0.3
+one_shot = true
+
+[node name="SlowTimer" type="Timer" parent="component/dash"]
+wait_time = 0.3
+one_shot = true
+
+[node name="mantling" type="Node3D" parent="component"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.777434, 0)
+script = ExtResource("11_27xkv")
+
+[node name="WaistRaycast" type="RayCast3D" parent="component/mantling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.740293, 0.166436)
+target_position = Vector3(0, 0, -1.2)
+
+[node name="FrontRaycast" type="RayCast3D" parent="component/mantling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3586, -0.732454)
+
+[node name="ViewRoll" type="Node3D" parent="component" node_paths=PackedStringArray("move", "camera")]
+script = ExtResource("12_2y42i")
+move = NodePath("../move")
+camera = NodePath("../../head/Camera3D")
+
+[node name="crouch" type="Node3D" parent="component" node_paths=PackedStringArray("animation_player", "move")]
+script = ExtResource("15_iyrvt")
+animation_player = NodePath("../../AnimationPlayer")
+move = NodePath("../move")
+
+[node name="RayCast3D" type="RayCast3D" parent="component/crouch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0576659, 0)
+target_position = Vector3(0, 1, 0)
+
+[node name="CameraShake" type="Node3D" parent="component" node_paths=PackedStringArray("camera")]
+script = ExtResource("17_fce2e")
+camera = NodePath("../../head/Camera3D")
+noise = SubResource("FastNoiseLite_c8fxr")
+
+[node name="CameraMovement" type="Node3D" parent="component" node_paths=PackedStringArray("camera")]
+script = ExtResource("19_2io21")
+camera = NodePath("../../head/Camera3D")
+
+[node name="Interaction" type="Node3D" parent="component" node_paths=PackedStringArray("interaction_raycast", "label", "dialogue_box")]
+script = ExtResource("20_myqlk")
+interaction_raycast = NodePath("../../head/InteractRaycast")
+label = NodePath("../../UserInterface/ui/InteractionLabel")
+dialogue_box = NodePath("../../UserInterface/ui2")
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="PauseMenu" type="Control" parent="UserInterface" node_paths=PackedStringArray("player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("15_sh7ij")
+player = NodePath("../..")
+
+[node name="ColorRect2" type="ColorRect" parent="UserInterface/PauseMenu"]
+visible = false
+layout_mode = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 237.0
+offset_top = -853.0
+offset_right = 553.0
+offset_bottom = -327.0
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="UserInterface/PauseMenu"]
+visible = false
+layout_mode = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 238.0
+offset_top = -852.0
+offset_right = 554.0
+offset_bottom = -326.0
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="UserInterface/PauseMenu"]
+visible = false
+layout_mode = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 238.0
+offset_top = -852.0
+offset_right = 553.0
+offset_bottom = -327.0
+grow_vertical = 0
+color = Color(0.156002, 0.18773, 0.300303, 1)
+
+[node name="HSplitContainer" type="HSplitContainer" parent="UserInterface/PauseMenu"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 238.0
+offset_top = -312.0
+offset_right = 521.0
+offset_bottom = 303.0
+grow_vertical = 2
+dragger_visibility = 1
+
+[node name="SideNavigation" type="VBoxContainer" parent="UserInterface/PauseMenu/HSplitContainer"]
+layout_mode = 2
+
+[node name="EquipmentButton" type="Button" parent="UserInterface/PauseMenu/HSplitContainer/SideNavigation"]
+layout_mode = 2
+theme = SubResource("Theme_afyd5")
+text = "Equipment"
+
+[node name="ItemButton" type="Button" parent="UserInterface/PauseMenu/HSplitContainer/SideNavigation"]
+layout_mode = 2
+text = "Item"
+
+[node name="Quit" type="Button" parent="UserInterface/PauseMenu/HSplitContainer/SideNavigation"]
+layout_mode = 2
+text = "Quit"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/PauseMenu/HSplitContainer"]
+layout_mode = 2
+
+[node name="item_type" type="CenterContainer" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer/item_type"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer/item_type/HBoxContainer"]
+layout_mode = 2
+text = "All"
+
+[node name="Button2" type="Button" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer/item_type/HBoxContainer"]
+layout_mode = 2
+text = "Consumable"
+
+[node name="Button3" type="Button" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer/item_type/HBoxContainer"]
+layout_mode = 2
+text = "Key"
+
+[node name="item_container" type="ScrollContainer" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="item_list" type="VBoxContainer" parent="UserInterface/PauseMenu/HSplitContainer/VBoxContainer/item_container"]
+layout_mode = 2
+script = ExtResource("22_x0hvi")
+
+[node name="ui" type="Control" parent="UserInterface" groups=["interface"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="StaminaBar" type="ProgressBar" parent="UserInterface/ui"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 146.0
+offset_top = -115.0
+offset_right = 308.0
+offset_bottom = -102.0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxEmpty_703w7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p3qbm")
+value = 60.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="UserInterface/ui/StaminaBar"]
+layout_mode = 0
+offset_left = -67.0
+offset_top = -5.0
+offset_right = -37.0
+offset_bottom = 16.0
+text = "ACTION"
+label_settings = SubResource("LabelSettings_j7373")
+
+[node name="DeltaBar" type="ProgressBar" parent="UserInterface/ui/StaminaBar"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_6inq4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ry103")
+value = 75.88
+show_percentage = false
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="UserInterface/ui/StaminaBar"]
+wait_time = 0.3
+one_shot = true
+
+[node name="FadeOutTimer" type="Timer" parent="UserInterface/ui/StaminaBar"]
+wait_time = 3.0
+one_shot = true
+
+[node name="HealthBar" type="ProgressBar" parent="UserInterface/ui"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 146.0
+offset_top = -140.0
+offset_right = 307.0
+offset_bottom = -120.0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxEmpty_3yx6p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8k0ok")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="UserInterface/ui/HealthBar"]
+layout_mode = 0
+offset_left = -67.0
+offset_top = -5.0
+offset_right = -37.0
+offset_bottom = 16.0
+text = "LIFE"
+label_settings = SubResource("LabelSettings_j7373")
+
+[node name="DeltaBar" type="ProgressBar" parent="UserInterface/ui/HealthBar"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_6inq4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ry103")
+value = 100.0
+show_percentage = false
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="UserInterface/ui/HealthBar"]
+wait_time = 0.3
+one_shot = true
+
+[node name="FadeOutTimer" type="Timer" parent="UserInterface/ui/HealthBar"]
+wait_time = 3.0
+one_shot = true
+
+[node name="InteractionLabel" type="Label" parent="UserInterface/ui"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -246.0
+offset_top = 59.0
+offset_right = 246.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Interact"
+horizontal_alignment = 1
+script = ExtResource("23_4fxbh")
+
+[node name="ItemNotification" type="VBoxContainer" parent="UserInterface/ui"]
+layout_mode = 1
+offset_right = 266.0
+offset_bottom = 38.0
+script = ExtResource("22_rfh2k")
+
+[node name="ColorRect3" type="ColorRect" parent="UserInterface/ui"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = -150.0
+offset_right = 315.0
+offset_bottom = -91.0
+grow_vertical = 0
+color = Color(0.40956, 0.531452, 0.766438, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="UserInterface/ui/ColorRect3"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -61.0
+offset_right = 246.0
+offset_bottom = 2.0
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="UserInterface/ui/ColorRect3"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -60.0
+offset_right = 245.0
+offset_bottom = 1.0
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="UserInterface/ui/ColorRect3"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -59.0
+offset_right = 246.0
+offset_bottom = 1.0
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="ui2" type="Control" parent="UserInterface" groups=["interface"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("22_i3ix5")
+metadata/_edit_lock_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UserInterface/ui2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -156.5
+offset_top = -434.0
+offset_right = 156.5
+offset_bottom = -328.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DialogueList" type="VBoxContainer" parent="UserInterface/ui2/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("22_ukal8")
+
+[node name="SubtitleContainer" type="PanelContainer" parent="UserInterface/ui2" node_paths=PackedStringArray("subtitle", "dialogue_list_container")]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -211.0
+offset_top = -299.0
+offset_right = 211.0
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5t81f")
+script = ExtResource("24_dxb5o")
+subtitle = NodePath("MarginContainer/CenterContainer/Subtitle")
+dialogue_list_container = NodePath("../ScrollContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/ui2/SubtitleContainer"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="UserInterface/ui2/SubtitleContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Subtitle" type="Label" parent="UserInterface/ui2/SubtitleContainer/MarginContainer/CenterContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec egestas ex. Duis interdum orci leo, rutrum cursus urna ornare sit amet."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PostProcessing" type="CanvasLayer" parent="."]
+
+[node name="PP1" type="CanvasLayer" parent="PostProcessing"]
+
+[node name="ColorRect" type="ColorRect" parent="PostProcessing/PP1"]
+material = ExtResource("25_inppl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true

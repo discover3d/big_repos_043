@@ -1,0 +1,1125 @@
+[gd_scene load_steps=71 format=2]
+
+[ext_resource path="res://Res/Images/GameIcon/stop.png" type="Texture" id=1]
+[ext_resource path="res://Res/Scripts/GameControl.gd" type="Script" id=2]
+[ext_resource path="res://Res/Images/Icon/Share.png" type="Texture" id=3]
+[ext_resource path="res://Res/Scripts/AreaControl.gd" type="Script" id=4]
+[ext_resource path="res://Res/Images/底板/line.png" type="Texture" id=5]
+[ext_resource path="res://Res/Scripts/GameUI/ScorePanel.gd" type="Script" id=6]
+[ext_resource path="res://Res/Scripts/GameUI/TimerPanel.gd" type="Script" id=7]
+[ext_resource path="res://Res/Images/Bg/1_1.png" type="Texture" id=8]
+[ext_resource path="res://Res/Scripts/MusicControl.gd" type="Script" id=9]
+[ext_resource path="res://Res/Images/GameIcon/编组 31.png" type="Texture" id=10]
+[ext_resource path="res://Res/Scripts/GameUI/GameButtonPanel.gd" type="Script" id=11]
+[ext_resource path="res://Res/Scripts/GameUI/GameUI.gd" type="Script" id=12]
+[ext_resource path="res://Res/Images/Chat/Close.png" type="Texture" id=13]
+[ext_resource path="res://Res/Images/Chat/Bg.png" type="Texture" id=14]
+[ext_resource path="res://Res/Images/Chat/Send.png" type="Texture" id=15]
+[ext_resource path="res://Res/Images/Icon/title.png" type="Texture" id=16]
+[ext_resource path="res://Res/Images/Icon/编组 10.png" type="Texture" id=17]
+[ext_resource path="res://Res/Images/Chat/7.png" type="Texture" id=18]
+[ext_resource path="res://Res/Images/Chat/11.png" type="Texture" id=19]
+[ext_resource path="res://Res/Scripts/UI/SelectPicBtn.gd" type="Script" id=20]
+[ext_resource path="res://Res/Scripts/AI/AiPanel.gd" type="Script" id=21]
+[ext_resource path="res://Res/Scripts/AI/SelectPicPanel.gd" type="Script" id=22]
+[ext_resource path="res://Res/Font/arial.ttf" type="DynamicFontData" id=23]
+[ext_resource path="res://Res/Images/GameIcon/panel_time.png" type="Texture" id=24]
+[ext_resource path="res://Res/Scripts/UI/TailorPanel.gd" type="Script" id=25]
+[ext_resource path="res://Res/Images/Icon/Import.png" type="Texture" id=26]
+[ext_resource path="res://Res/Scripts/AI/NetworkUtility.gd" type="Script" id=27]
+[ext_resource path="res://Res/Images/Prop/lightning.png" type="Texture" id=28]
+[ext_resource path="res://Res/Images/Prop/diban.png" type="Texture" id=29]
+[ext_resource path="res://Res/Images/GameIcon/panel_score_01.png" type="Texture" id=30]
+[ext_resource path="res://Res/Images/GameIcon/panel_score_02.png" type="Texture" id=31]
+[ext_resource path="res://Res/Images/GameIcon/panel_score_03.png" type="Texture" id=32]
+[ext_resource path="res://Res/Images/GameIcon/panel_next.png" type="Texture" id=33]
+[ext_resource path="res://Res/Images/Fruit/grape.png" type="Texture" id=34]
+[ext_resource path="res://Res/Scripts/GameUI/GameUI2.gd" type="Script" id=35]
+[ext_resource path="res://Res/Images/GameIcon/img_evolution.png" type="Texture" id=36]
+[ext_resource path="res://Res/Images/GameIcon/panel_evolution.png" type="Texture" id=37]
+[ext_resource path="res://Res/Scripts/GameUI/GameFruitListPanel.gd" type="Script" id=38]
+[ext_resource path="res://Res/Images/Prop/bomb.png" type="Texture" id=39]
+[ext_resource path="res://Res/Images/Prop/freeze.png" type="Texture" id=40]
+[ext_resource path="res://Res/Images/Prop/swap card.png" type="Texture" id=41]
+[ext_resource path="res://Res/Scripts/UI/PropControl.gd" type="Script" id=42]
+[ext_resource path="res://Res/Images/Prop/底板.png" type="Texture" id=43]
+[ext_resource path="res://Res/Prefabs/InputMask.tscn" type="PackedScene" id=44]
+[ext_resource path="res://Res/Prefabs/GameRating/GameRating.tscn" type="PackedScene" id=45]
+
+[sub_resource type="ConvexPolygonShape2D" id=2]
+points = PoolVector2Array( 256, 2112, 0, 2112, 0, 0, 256, 0 )
+
+[sub_resource type="StreamTexture" id=8]
+flags = 4
+
+[sub_resource type="ConvexPolygonShape2D" id=3]
+points = PoolVector2Array( 2304, 384, 0, 384, 0, 0, 2304, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=4]
+points = PoolVector2Array( 2304, 384, 256, 384, 256, 384, 2304, 384 )
+
+[sub_resource type="TileSet" id=1]
+0/name = "1_1.png 0"
+0/texture = SubResource( 8 )
+0/tex_offset = Vector2( 0, 0 )
+0/modulate = Color( 1, 1, 1, 1 )
+0/region = Rect2( 0, 0, 256, 2112 )
+0/tile_mode = 0
+0/occluder_offset = Vector2( 0, 0 )
+0/navigation_offset = Vector2( 0, 0 )
+0/shape_offset = Vector2( 0, 0 )
+0/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+0/shape = SubResource( 2 )
+0/shape_one_way = false
+0/shape_one_way_margin = 1.0
+0/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 2 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+0/z_index = 0
+1/name = "1_1.png 1"
+1/texture = SubResource( 8 )
+1/tex_offset = Vector2( 0, 0 )
+1/modulate = Color( 1, 1, 1, 1 )
+1/region = Rect2( 0, 32, 2304, 384 )
+1/tile_mode = 0
+1/occluder_offset = Vector2( 0, 0 )
+1/navigation_offset = Vector2( 0, 0 )
+1/shape_offset = Vector2( 0, 0 )
+1/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+1/shape = SubResource( 3 )
+1/shape_one_way = false
+1/shape_one_way_margin = 1.0
+1/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 3 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+}, {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 4 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+1/z_index = 0
+
+[sub_resource type="RectangleShape2D" id=7]
+extents = Vector2( 896.5, 28 )
+
+[sub_resource type="DynamicFont" id=38]
+size = 32
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=6]
+size = 50
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=39]
+size = 28
+outline_size = 1
+outline_color = Color( 0.580392, 0.345098, 0.172549, 1 )
+use_filter = true
+extra_spacing_char = 5
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=40]
+size = 40
+outline_size = 1
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=41]
+size = 42
+outline_size = 2
+outline_color = Color( 0.592157, 0.368627, 0.0941176, 1 )
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=43]
+size = 30
+use_filter = true
+extra_spacing_char = 3
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=42]
+size = 30
+use_filter = true
+extra_spacing_char = 3
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=18]
+size = 68
+outline_size = 1
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=26]
+size = 35
+outline_size = 1
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="StyleBoxFlat" id=17]
+
+[sub_resource type="Theme" id=19]
+VScrollBar/styles/scroll = SubResource( 17 )
+
+[sub_resource type="DynamicFont" id=20]
+size = 36
+use_filter = true
+extra_spacing_top = 10
+font_data = ExtResource( 23 )
+
+[sub_resource type="StyleBoxEmpty" id=21]
+
+[sub_resource type="CameraTexture" id=32]
+
+[sub_resource type="DynamicFont" id=33]
+size = 100
+outline_size = 1
+font_data = ExtResource( 23 )
+
+[sub_resource type="StyleBoxFlat" id=34]
+
+[sub_resource type="Theme" id=35]
+VScrollBar/styles/scroll = SubResource( 34 )
+
+[sub_resource type="DynamicFont" id=36]
+size = 40
+use_filter = true
+font_data = ExtResource( 23 )
+
+[sub_resource type="DynamicFont" id=37]
+size = 40
+use_filter = true
+font_data = ExtResource( 23 )
+
+[node name="Node2D" type="Node2D"]
+
+[node name="BoundsArea" type="Node2D" parent="."]
+script = ExtResource( 4 )
+
+[node name="TileMap" type="TileMap" parent="BoundsArea"]
+tile_set = SubResource( 1 )
+show_collision = true
+collision_layer = 2147483648
+collision_mask = 0
+format = 1
+tile_data = PoolIntArray( 65532, 0, 0, 17, 0, 0 )
+
+[node name="TileMap2" type="TileMap" parent="BoundsArea"]
+tile_set = SubResource( 1 )
+show_collision = true
+collision_layer = 1073741824
+collision_mask = 0
+format = 1
+tile_data = PoolIntArray( 1835001, 1, 0 )
+
+[node name="Bg" type="Node2D" parent="BoundsArea"]
+
+[node name="Bg" type="TextureRect" parent="BoundsArea/Bg"]
+margin_right = 1080.0
+margin_bottom = 1920.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 8 )
+expand = true
+
+[node name="WarningLine" type="Area2D" parent="BoundsArea"]
+position = Vector2( 542, 800 )
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundsArea/WarningLine"]
+shape = SubResource( 7 )
+
+[node name="GameOverLine" type="Area2D" parent="BoundsArea/WarningLine"]
+position = Vector2( 0, -390 )
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundsArea/WarningLine/GameOverLine"]
+shape = SubResource( 7 )
+
+[node name="GameOverTipsLine" type="Node2D" parent="BoundsArea/WarningLine"]
+position = Vector2( 3, -378 )
+
+[node name="Sprite" type="Sprite" parent="BoundsArea/WarningLine/GameOverTipsLine"]
+position = Vector2( -730.5, 4 )
+texture = ExtResource( 5 )
+
+[node name="Sprite2" type="Sprite" parent="BoundsArea/WarningLine/GameOverTipsLine"]
+position = Vector2( -2.5, 4 )
+texture = ExtResource( 5 )
+
+[node name="Sprite3" type="Sprite" parent="BoundsArea/WarningLine/GameOverTipsLine"]
+position = Vector2( 722.5, 4 )
+texture = ExtResource( 5 )
+
+[node name="Control" type="Node2D" parent="."]
+script = ExtResource( 2 )
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource( 12 )
+
+[node name="Score" type="Control" parent="CanvasLayer"]
+margin_right = 385.0
+margin_bottom = 379.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+script = ExtResource( 6 )
+
+[node name="bg" type="TextureRect" parent="CanvasLayer/Score"]
+margin_left = 16.0
+margin_top = 21.0
+margin_right = 325.0
+margin_bottom = 357.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 30 )
+
+[node name="ScorePanel" type="TextureRect" parent="CanvasLayer/Score"]
+margin_left = 55.0
+margin_top = 45.0
+margin_right = 282.0
+margin_bottom = 216.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 31 )
+
+[node name="Label" type="Label" parent="CanvasLayer/Score/ScorePanel"]
+margin_left = 56.0
+margin_top = 6.0
+margin_right = 173.0
+margin_bottom = 49.0
+input_pass_on_modal_close_click = false
+custom_colors/font_color = Color( 1, 1, 0, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_fonts/font = SubResource( 38 )
+text = "SCORE"
+align = 1
+valign = 1
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Score/ScorePanel"]
+anchor_bottom = 1.0
+margin_left = 19.0
+margin_top = 61.0
+margin_right = 208.0
+margin_bottom = -23.0
+input_pass_on_modal_close_click = false
+custom_colors/font_color = Color( 0.968627, 1, 0, 1 )
+custom_fonts/font = SubResource( 6 )
+text = "00"
+align = 1
+valign = 1
+clip_text = true
+
+[node name="TargetScorePanel" type="Panel" parent="CanvasLayer/Score"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 55.0
+margin_top = 221.0
+margin_right = 282.0
+margin_bottom = 340.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+
+[node name="Label" type="Label" parent="CanvasLayer/Score/TargetScorePanel"]
+margin_left = -6.0
+margin_top = 6.0
+margin_right = 240.0
+margin_bottom = 49.0
+input_pass_on_modal_close_click = false
+custom_colors/font_color = Color( 0.580392, 0.345098, 0.172549, 1 )
+custom_fonts/font = SubResource( 39 )
+text = "TargetScore"
+align = 1
+valign = 1
+
+[node name="ScoreBg" type="TextureRect" parent="CanvasLayer/Score/TargetScorePanel"]
+margin_left = -11.0
+margin_top = 46.0
+margin_right = 250.0
+margin_bottom = 96.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 32 )
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Score/TargetScorePanel/ScoreBg"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+input_pass_on_modal_close_click = false
+custom_fonts/font = SubResource( 40 )
+text = "00"
+align = 1
+valign = 1
+clip_text = true
+
+[node name="Timer" type="Control" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -141.5
+margin_right = 141.5
+margin_bottom = 123.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+script = ExtResource( 7 )
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Timer"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -101.0
+margin_top = -26.5
+margin_right = 155.0
+margin_bottom = 38.5
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 24 )
+
+[node name="Label" type="Label" parent="CanvasLayer/Timer/TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+input_pass_on_modal_close_click = false
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = SubResource( 6 )
+text = "00"
+align = 1
+valign = 1
+
+[node name="ButtonPanel" type="Control" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -283.0
+margin_bottom = 123.0
+script = ExtResource( 11 )
+
+[node name="Stop" type="TextureButton" parent="CanvasLayer/ButtonPanel"]
+margin_left = 177.0
+margin_top = 24.0
+margin_right = 268.0
+margin_bottom = 115.0
+texture_normal = ExtResource( 1 )
+
+[node name="AI" type="TextureButton" parent="CanvasLayer/ButtonPanel"]
+margin_left = 67.0
+margin_top = 24.0
+margin_right = 158.0
+margin_bottom = 115.0
+texture_normal = ExtResource( 10 )
+
+[node name="NextPanel" type="Control" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -283.0
+margin_top = 135.0
+margin_bottom = 495.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/NextPanel"]
+margin_left = 13.0
+margin_top = 68.0
+margin_right = 253.0
+margin_bottom = 332.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 33 )
+
+[node name="Label" type="Label" parent="CanvasLayer/NextPanel"]
+margin_left = 76.0
+margin_top = 21.0
+margin_right = 165.0
+margin_bottom = 70.0
+input_pass_on_modal_close_click = false
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 41 )
+text = "Next"
+align = 1
+valign = 1
+
+[node name="Fruit" type="TextureRect" parent="CanvasLayer/NextPanel"]
+margin_left = 68.0
+margin_top = 102.0
+margin_right = 173.0
+margin_bottom = 207.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+texture = ExtResource( 34 )
+expand = true
+
+[node name="PropPanel" type="Control" parent="CanvasLayer"]
+margin_top = 383.0
+margin_right = 271.0
+margin_bottom = 664.0
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+script = ExtResource( 42 )
+
+[node name="BombPanel" type="Panel" parent="CanvasLayer/PropPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_right = 119.0
+margin_bottom = 119.0
+
+[node name="bg" type="TextureRect" parent="CanvasLayer/PropPanel/BombPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 29 )
+expand = true
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/PropPanel/BombPanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -33.0
+margin_top = -33.0
+margin_right = 33.0
+margin_bottom = 33.0
+texture_normal = ExtResource( 39 )
+expand = true
+
+[node name="Count" type="TextureRect" parent="CanvasLayer/PropPanel/BombPanel"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 14.0
+margin_top = -31.0
+margin_right = -23.0
+margin_bottom = 13.0
+texture = ExtResource( 43 )
+expand = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PropPanel/BombPanel/Count"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 43 )
+text = "0"
+align = 1
+valign = 1
+clip_text = true
+
+[node name="SwapCardPanel" type="Panel" parent="CanvasLayer/PropPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 147.0
+margin_right = 262.0
+margin_bottom = 115.0
+
+[node name="bg" type="TextureRect" parent="CanvasLayer/PropPanel/SwapCardPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 29 )
+expand = true
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/PropPanel/SwapCardPanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -33.0
+margin_top = -33.0
+margin_right = 33.0
+margin_bottom = 33.0
+texture_normal = ExtResource( 41 )
+expand = true
+
+[node name="Count" type="TextureRect" parent="CanvasLayer/PropPanel/SwapCardPanel"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 16.0
+margin_top = -27.0
+margin_right = -21.0
+margin_bottom = 17.0
+texture = ExtResource( 43 )
+expand = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PropPanel/SwapCardPanel/Count"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 43 )
+text = "0"
+align = 1
+valign = 1
+clip_text = true
+
+[node name="Lightning" type="Panel" parent="CanvasLayer/PropPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 1.0
+margin_top = 134.0
+margin_right = 118.0
+margin_bottom = 251.0
+
+[node name="bg" type="TextureRect" parent="CanvasLayer/PropPanel/Lightning"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 29 )
+expand = true
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/PropPanel/Lightning"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -33.0
+margin_top = -33.0
+margin_right = 33.0
+margin_bottom = 33.0
+texture_normal = ExtResource( 28 )
+expand = true
+
+[node name="Count" type="TextureRect" parent="CanvasLayer/PropPanel/Lightning"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 19.0
+margin_top = -30.0
+margin_right = -18.0
+margin_bottom = 14.0
+texture = ExtResource( 43 )
+expand = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PropPanel/Lightning/Count"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 43 )
+text = "0"
+align = 1
+valign = 1
+clip_text = true
+
+[node name="Freeze" type="Panel" parent="CanvasLayer/PropPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 146.0
+margin_top = 132.0
+margin_right = 263.0
+margin_bottom = 249.0
+
+[node name="bg" type="TextureRect" parent="CanvasLayer/PropPanel/Freeze"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 29 )
+expand = true
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/PropPanel/Freeze"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -33.0
+margin_top = -33.0
+margin_right = 33.0
+margin_bottom = 33.0
+texture_normal = ExtResource( 40 )
+expand = true
+
+[node name="Count" type="TextureRect" parent="CanvasLayer/PropPanel/Freeze"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 17.0
+margin_top = -28.0
+margin_right = -20.0
+margin_bottom = 16.0
+texture = ExtResource( 43 )
+expand = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PropPanel/Freeze/Count"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 43 )
+text = "0"
+align = 1
+valign = 1
+clip_text = true
+
+[node name="FruitPanel" type="Panel" parent="CanvasLayer"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -191.0
+script = ExtResource( 38 )
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/FruitPanel"]
+margin_top = 59.0
+margin_right = 1080.0
+margin_bottom = 178.0
+texture = ExtResource( 36 )
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/FruitPanel"]
+margin_left = 14.0
+margin_top = 23.0
+margin_right = 224.0
+margin_bottom = 70.0
+texture = ExtResource( 37 )
+
+[node name="Label" type="Label" parent="CanvasLayer/FruitPanel/TextureRect2"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 42 )
+text = "Evolution"
+align = 1
+valign = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/FruitPanel"]
+margin_left = 60.0
+margin_top = 79.0
+margin_right = 996.0
+margin_bottom = 161.0
+
+[node name="GridContainer" type="HBoxContainer" parent="CanvasLayer/FruitPanel/ScrollContainer"]
+margin_right = 80.0
+margin_bottom = 80.0
+custom_constants/separation = 4
+
+[node name="Panel" type="Panel" parent="CanvasLayer/FruitPanel/ScrollContainer/GridContainer"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_right = 80.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 80, 80 )
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/FruitPanel/ScrollContainer/GridContainer/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 34 )
+expand = true
+
+[node name="GameCanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="InitPos" type="Node2D" parent="GameCanvasLayer"]
+position = Vector2( 549, 168 )
+z_index = 1
+
+[node name="WatermelonPool" type="Node2D" parent="GameCanvasLayer"]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+script = ExtResource( 35 )
+
+[node name="TalkWindow" type="Panel" parent="CanvasLayer2"]
+self_modulate = Color( 1, 1, 1, 0 )
+show_behind_parent = true
+light_mask = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="AIPanel" type="Panel" parent="CanvasLayer2/TalkWindow"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 21 )
+
+[node name="bg" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 14 )
+expand = true
+
+[node name="Head" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -540.0
+margin_right = 541.0
+margin_bottom = 179.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -874.0
+margin_top = 76.0
+margin_right = -793.0
+margin_bottom = 157.0
+expand = true
+
+[node name="Button" type="Button" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head/TextureRect"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = -1.0
+margin_bottom = -1.0
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -1008.0
+margin_top = 77.0
+margin_right = -928.0
+margin_bottom = 157.0
+expand = true
+
+[node name="Label" type="Label" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+self_modulate = Color( 0, 0, 0, 1 )
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -141.5
+margin_top = 50.0
+margin_right = 122.5
+margin_bottom = 145.0
+custom_fonts/font = SubResource( 18 )
+text = "Create"
+align = 1
+valign = 1
+
+[node name="Play" type="Button" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+visible = false
+margin_left = 838.0
+margin_top = 69.0
+margin_right = 922.0
+margin_bottom = 112.0
+rect_scale = Vector2( 2.45791, 2.25327 )
+icon = ExtResource( 17 )
+flat = true
+
+[node name="Reset" type="Button" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+visible = false
+self_modulate = Color( 1, 1, 1, 0 )
+margin_right = 93.0
+margin_bottom = 69.0
+
+[node name="Quit" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -1029.0
+margin_top = 69.0
+margin_right = -954.0
+margin_bottom = 142.0
+texture = ExtResource( 13 )
+expand = true
+
+[node name="Button" type="Button" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head/Quit"]
+margin_top = -1.0
+margin_right = 68.0
+margin_bottom = 72.0
+flat = true
+
+[node name="Key" type="Button" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+margin_left = 762.5
+margin_top = 62.0
+margin_right = 859.5
+margin_bottom = 157.0
+flat = true
+expand_icon = true
+
+[node name="OneKeys" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+visible = false
+margin_left = 923.5
+margin_top = 68.0
+margin_right = 1006.5
+margin_bottom = 151.0
+expand = true
+
+[node name="Button" type="TextureButton" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head/OneKeys"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand = true
+
+[node name="ColorRect" type="NinePatchRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head/OneKeys/Button"]
+visible = false
+self_modulate = Color( 1, 0.870588, 0.294118, 0.721569 )
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -111.0
+margin_top = -113.0
+margin_right = 110.0
+margin_bottom = 8.0
+texture = ExtResource( 19 )
+patch_margin_left = 53
+patch_margin_top = 22
+patch_margin_right = 39
+patch_margin_bottom = 20
+
+[node name="Label" type="Label" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head/OneKeys/Button/ColorRect"]
+self_modulate = Color( 0.411765, 0.764706, 0.215686, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 26 )
+text = "Tap Change"
+align = 1
+valign = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head/OneKeys/Button"]
+margin_left = -42.0
+margin_top = -82.0
+margin_right = 152.0
+margin_bottom = 13.0
+expand = true
+
+[node name="Import" type="TextureButton" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+margin_left = 156.0
+margin_top = 54.0
+margin_right = 205.0
+margin_bottom = 97.0
+rect_scale = Vector2( 2.45791, 2.25327 )
+texture_normal = ExtResource( 26 )
+expand = true
+
+[node name="Share" type="TextureButton" parent="CanvasLayer2/TalkWindow/AIPanel/bg/Head"]
+margin_left = 286.0
+margin_top = 54.0
+margin_right = 335.0
+margin_bottom = 97.0
+rect_scale = Vector2( 2.45791, 2.25327 )
+texture_normal = ExtResource( 3 )
+expand = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer2/TalkWindow/AIPanel"]
+anchor_top = 0.145
+anchor_right = 1.0
+anchor_bottom = 0.831
+margin_left = 24.0
+margin_top = 22.835
+margin_right = -24.0
+margin_bottom = -51.9869
+theme = SubResource( 19 )
+scroll_horizontal_enabled = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer2/TalkWindow/AIPanel/ScrollContainer"]
+margin_right = 1032.0
+size_flags_horizontal = 3
+size_flags_vertical = 2
+custom_constants/separation = 24
+
+[node name="InputPanel" type="Panel" parent="CanvasLayer2/TalkWindow/AIPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_top = -209.0
+margin_right = 1080.0
+
+[node name="Send" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/InputPanel"]
+margin_left = 919.0
+margin_top = 10.0
+margin_right = 1025.0
+margin_bottom = 116.0
+expand = true
+
+[node name="Button" type="TextureButton" parent="CanvasLayer2/TalkWindow/AIPanel/InputPanel/Send"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_normal = ExtResource( 15 )
+expand = true
+
+[node name="Message" type="TextureRect" parent="CanvasLayer2/TalkWindow/AIPanel/InputPanel"]
+margin_left = 45.0
+margin_top = 18.0
+margin_right = 846.0
+margin_bottom = 107.0
+texture = ExtResource( 18 )
+expand = true
+
+[node name="Input" type="TextEdit" parent="CanvasLayer2/TalkWindow/AIPanel/InputPanel/Message"]
+self_modulate = Color( 0, 0, 0, 1 )
+margin_left = 25.0
+margin_top = 12.0
+margin_right = 772.0
+margin_bottom = 78.0
+theme = SubResource( 19 )
+custom_fonts/font = SubResource( 20 )
+custom_styles/normal = SubResource( 21 )
+selecting_enabled = false
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="InputMask" parent="CanvasLayer2/TalkWindow/AIPanel/InputPanel/Message/Input" instance=ExtResource( 44 )]
+
+[node name="SelectPicPanel" type="Panel" parent="CanvasLayer2/TalkWindow"]
+visible = false
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 22 )
+
+[node name="bg" type="TextureRect" parent="CanvasLayer2/TalkWindow/SelectPicPanel"]
+self_modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource( 32 )
+expand = true
+
+[node name="Head" type="Panel" parent="CanvasLayer2/TalkWindow/SelectPicPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -540.0
+margin_top = 108.21
+margin_right = 540.0
+margin_bottom = 193.21
+
+[node name="Return" type="Button" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Head"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_left = 63.0
+margin_top = -52.71
+margin_right = 163.0
+margin_bottom = 58.29
+custom_fonts/font = SubResource( 33 )
+text = "<"
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Head"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -107.0
+margin_top = -29.0
+margin_right = 107.0
+margin_bottom = 29.0
+texture = ExtResource( 16 )
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Head"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -107.0
+margin_top = -29.0
+margin_right = 107.0
+margin_bottom = 29.0
+expand = true
+
+[node name="Panel" type="Panel" parent="CanvasLayer2/TalkWindow/SelectPicPanel"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -540.0
+margin_top = 213.0
+margin_right = 540.0
+margin_bottom = 850.0
+
+[node name="GridContainer" type="ScrollContainer" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Panel"]
+anchor_left = 0.037
+anchor_top = 0.01
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 0.0400009
+margin_top = -0.37
+margin_right = -66.0
+margin_bottom = 925.0
+theme = SubResource( 35 )
+
+[node name="VBoxContainer" type="GridContainer" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Panel/GridContainer"]
+margin_right = 236.0
+margin_bottom = 236.0
+custom_constants/vseparation = 10
+custom_constants/hseparation = 10
+columns = 4
+
+[node name="T1" type="TextureRect" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Panel/GridContainer/VBoxContainer"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_right = 236.0
+margin_bottom = 236.0
+rect_min_size = Vector2( 236, 236 )
+
+[node name="bg" type="TextureRect" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Panel/GridContainer/VBoxContainer/T1"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand = true
+
+[node name="Btn" type="Button" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Panel/GridContainer/VBoxContainer/T1"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_min_size = Vector2( 500, 0 )
+flat = true
+expand_icon = true
+script = ExtResource( 20 )
+
+[node name="Name" type="Label" parent="CanvasLayer2/TalkWindow/SelectPicPanel/Panel/GridContainer/VBoxContainer/T1"]
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -40.0
+custom_fonts/font = SubResource( 36 )
+text = "name"
+align = 1
+valign = 1
+
+[node name="TailorPanel" type="Panel" parent="CanvasLayer2/TalkWindow"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 25 )
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/TalkWindow/TailorPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -764.0
+margin_right = 764.0
+margin_bottom = 720.0
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/TalkWindow/TailorPanel"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -540.0
+margin_right = 540.0
+
+[node name="Reset" type="Button" parent="CanvasLayer2/TalkWindow/TailorPanel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_top = -150.0
+margin_right = 454.0
+margin_bottom = -9.0
+custom_fonts/font = SubResource( 37 )
+text = "Reset"
+
+[node name="Confirm" type="Button" parent="CanvasLayer2/TalkWindow/TailorPanel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 518.0
+margin_top = -314.0
+margin_right = 972.0
+margin_bottom = -173.0
+custom_fonts/font = SubResource( 37 )
+text = "Confirm"
+
+[node name="CustomPicture" type="Button" parent="CanvasLayer2/TalkWindow/TailorPanel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_top = -314.0
+margin_right = 454.0
+margin_bottom = -173.0
+custom_fonts/font = SubResource( 37 )
+text = "Customize"
+
+[node name="PutIntoUse" type="Button" parent="CanvasLayer2/TalkWindow/TailorPanel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 518.0
+margin_top = -150.0
+margin_right = 972.0
+margin_bottom = -9.0
+custom_fonts/font = SubResource( 37 )
+text = "Use"
+
+[node name="GameRating" parent="CanvasLayer2" instance=ExtResource( 45 )]
+visible = false
+position = Vector2( 0, 145 )
+
+[node name="AiHttp" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+script = ExtResource( 27 )
+
+[node name="Music" type="Node2D" parent="."]
+script = ExtResource( 9 )
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Music"]
+autoplay = true

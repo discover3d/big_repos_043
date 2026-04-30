@@ -1,0 +1,148 @@
+[gd_scene load_steps=12 format=3 uid="uid://credxemjm0dii"]
+
+[ext_resource type="PackedScene" uid="uid://dl5lln60fuu5b" path="res://scenes/internal_floor_tile.tscn" id="3_7r0yh"]
+[ext_resource type="PackedScene" uid="uid://cjwd5n3neypel" path="res://scenes/internal_wall_tile.tscn" id="4_0dkcr"]
+[ext_resource type="PackedScene" uid="uid://b6mgxrfpurmvk" path="res://scenes/external_horizontal_tile.tscn" id="5_c3b7v"]
+[ext_resource type="PackedScene" uid="uid://mejcu8sdtgv5" path="res://scenes/external_wall_tile.tscn" id="6_8amq4"]
+[ext_resource type="PackedScene" uid="uid://0hjo5ccftof0" path="res://scenes/door.tscn" id="6_n03jy"]
+[ext_resource type="PackedScene" uid="uid://6f48npuiahhj" path="res://scenes/backWall.tscn" id="7_cprya"]
+[ext_resource type="PackedScene" uid="uid://bys0q5dkl3nvw" path="res://scenes/ghost.tscn" id="9_4bme2"]
+[ext_resource type="PackedScene" uid="uid://c2q2qsfgcepdm" path="res://scenes/human.tscn" id="11_7376c"]
+[ext_resource type="PackedScene" uid="uid://3xmdc7bmvvb7" path="res://scenes/box.tscn" id="11_h105f"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ftpct"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_shj73"]
+viewport_path = NodePath("SubViewport")
+
+[node name="main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.152779, 0.98826, 0, -0.98826, 0.152779, 16.9884, 22.5371, 0)
+
+[node name="Map" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5, 4.95, 0)
+
+[node name="Internal" type="Node3D" parent="Map"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -4.95, -5, 0)
+
+[node name="InternalFloorTile" parent="Map/Internal" instance=ExtResource("3_7r0yh")]
+collision_mask = 0
+
+[node name="InternalWallTile" parent="Map/Internal" instance=ExtResource("4_0dkcr")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 5, 6.5, 0)
+collision_mask = 0
+
+[node name="InternalFloorTile2" parent="Map/Internal" instance=ExtResource("3_7r0yh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+collision_mask = 0
+
+[node name="InternalFloorTile3" parent="Map/Internal" instance=ExtResource("3_7r0yh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+collision_mask = 0
+
+[node name="InternalFloorTile4" parent="Map/Internal" instance=ExtResource("3_7r0yh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+collision_mask = 0
+
+[node name="InternalWallTile2" parent="Map/Internal" instance=ExtResource("4_0dkcr")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 15, 6.5, 0)
+collision_mask = 0
+
+[node name="InternalWallTile3" parent="Map/Internal" instance=ExtResource("4_0dkcr")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 25, 6.5, 0)
+collision_mask = 0
+
+[node name="InternalWallTile4" parent="Map/Internal" instance=ExtResource("4_0dkcr")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 5, -3.5, 0)
+collision_mask = 0
+
+[node name="InternalWallTile5" parent="Map/Internal" instance=ExtResource("4_0dkcr")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 15, -3.5, 0)
+collision_mask = 0
+
+[node name="InternalWallTile6" parent="Map/Internal" instance=ExtResource("4_0dkcr")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 25, -3.5, 0)
+collision_mask = 0
+
+[node name="External" type="Node3D" parent="Map"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -4.95, -5, 0)
+
+[node name="ExternalWallTile" parent="Map/External" instance=ExtResource("6_8amq4")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5, 4.95, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+collision_mask = 0
+
+[node name="ExternalWallTile2" parent="Map/External" instance=ExtResource("6_8amq4")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 35, 4.95, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile2" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 10, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile3" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 10, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile4" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 10, 0)
+collision_mask = 0
+
+[node name="ExternalWallTile3" parent="Map/External" instance=ExtResource("6_8amq4")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5, -5, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile5" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+collision_mask = 0
+
+[node name="ExternalWallTile4" parent="Map/External" instance=ExtResource("6_8amq4")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 35, -5, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile6" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -10, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile7" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -10, 0)
+collision_mask = 0
+
+[node name="ExternalHorizontalTile8" parent="Map/External" instance=ExtResource("5_c3b7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -10, 0)
+collision_mask = 0
+
+[node name="backWall" parent="Map/External" instance=ExtResource("7_cprya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2028, -1.32009, -2.85604)
+
+[node name="Box" parent="." instance=ExtResource("11_h105f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.57019, -7.08156, -1)
+
+[node name="Human" parent="." instance=ExtResource("11_7376c")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18.4978, -7.08935, 0)
+
+[node name="Scared" parent="Human/StateMachine" index="1" node_paths=PackedStringArray("exitDoor")]
+exitDoor = NodePath("../../../Door")
+
+[node name="HealthBar" parent="Human" index="9"]
+texture = SubResource("ViewportTexture_ftpct")
+
+[node name="FearBar" parent="Human" index="10"]
+texture = SubResource("ViewportTexture_shj73")
+
+[node name="Door" parent="." instance=ExtResource("6_n03jy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2912, -8.99283, -2.53465)
+
+[node name="Ghost" parent="." instance=ExtResource("9_4bme2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.37612, 0)
+light = Object(OmniLight3D,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.307762, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"layers":1,"light_color":Color(1, 1, 1, 1),"light_energy":1.0,"light_indirect_energy":1.0,"light_volumetric_fog_energy":1.0,"light_projector":null,"light_size":0.0,"light_negative":false,"light_specular":0.5,"light_bake_mode":2,"light_cull_mask":4294967295,"shadow_enabled":false,"shadow_bias":0.1,"shadow_normal_bias":1.0,"shadow_reverse_cull_face":false,"shadow_transmittance_bias":0.05,"shadow_opacity":1.0,"shadow_blur":1.0,"distance_fade_enabled":false,"distance_fade_begin":40.0,"distance_fade_shadow":50.0,"distance_fade_length":10.0,"editor_only":false,"omni_range":5.0,"omni_attenuation":1.0,"omni_shadow_mode":1,"script":null)
+
+hitBox = Object(Area3D,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":64,"collision_mask":20,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"monitoring":true,"monitorable":true,"priority":0,"gravity_space_override":0,"gravity_point":false,"gravity_point_unit_distance":0.0,"gravity_point_center":Vector3(0, -1, 0),"gravity_direction":Vector3(0, -1, 0),"gravity":9.8,"linear_damp_space_override":0,"linear_damp":0.1,"angular_damp_space_override":0,"angular_damp":0.1,"wind_force_magnitude":0.0,"wind_attenuation_factor":0.0,"wind_source_path":NodePath(""),"audio_bus_override":false,"audio_bus_name":&"Master","reverb_bus_enabled":false,"reverb_bus_name":&"Master","reverb_bus_amount":0.0,"reverb_bus_uniformity":0.0,"script":Resource("res://script/HitboxComponent.gd"),"healthComponent":null)
+
+
+[editable path="Human"]

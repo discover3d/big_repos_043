@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://Res/Images/Fruit/kiwi fruit.png" type="Texture" id=1]
+[ext_resource path="res://Res/Scripts/UI/CompoundEditContent.gd" type="Script" id=2]
+
+[node name="CompoundEditContent" type="Panel"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 281.0
+margin_right = 364.0
+margin_bottom = 83.0
+rect_min_size = Vector2( 100, 100 )
+script = ExtResource( 2 )
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 1 )
+expand = true
+
+[node name="Button" type="Button" parent="."]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0

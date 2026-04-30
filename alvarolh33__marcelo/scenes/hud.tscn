@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3 uid="uid://dl34eh7cuqfrk"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_ctc45"]
+[ext_resource type="Texture2D" uid="uid://dnkukfhfwvwvh" path="res://gfx/ui/gui/black.png" id="1_n5l6o"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -122.0
+offset_top = -71.0
+offset_right = -122.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctc45")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 46.0
+offset_bottom = 23.0
+scale = Vector2(0.505, 0.505)
+
+[node name="Sprite2D" type="Sprite2D" parent="HBoxContainer"]
+position = Vector2(238.614, 0)
+scale = Vector2(3.51964, 1.9802)
+texture = ExtResource("1_n5l6o")
+
+[node name="hearts" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "hp:"
+vertical_alignment = 1
+
+[node name="n_vidas" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="gold" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 47.455
+offset_right = 111.455
+offset_bottom = 23.0
+scale = Vector2(0.505, 0.505)
+
+[node name="gold_label" type="Label" parent="gold"]
+layout_mode = 2
+text = "gold:"
+vertical_alignment = 1
+
+[node name="n_gold" type="Label" parent="gold"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="saveGame" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 187.285
+offset_top = 4.0
+offset_right = 357.285
+offset_bottom = 27.0
+scale = Vector2(0.3, 0.3)
+
+[node name="save" type="Label" parent="saveGame"]
+layout_mode = 2
+text = "<f2> to save the game"
+vertical_alignment = 1
+
+[node name="Exit" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 124.795
+offset_top = 4.0
+offset_right = 298.795
+offset_bottom = 27.0
+scale = Vector2(0.3, 0.3)
+
+[node name="esc" type="Label" parent="Exit"]
+layout_mode = 2
+text = "<esc> to exit the game"
+vertical_alignment = 1

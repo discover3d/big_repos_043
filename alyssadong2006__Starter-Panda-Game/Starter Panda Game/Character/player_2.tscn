@@ -1,0 +1,325 @@
+[gd_scene load_steps=29 format=3 uid="uid://cvyp66qs3d7db"]
+
+[ext_resource type="Texture2D" uid="uid://d1mwxxam2bgrp" path="res://Assets/Alhaitham sprite.png" id="1_qrajg"]
+
+[sub_resource type="GDScript" id="GDScript_dx60b"]
+script/source = "extends CharacterBody2D
+#z index of al characters changed from 0 to 1 because of the fences ordering issue
+
+@export var move_speed : float = 200
+@export var starting_direction : Vector2 = Vector2(0, 1)
+
+@onready var animation_tree = $AnimationTree
+@onready var state_machine = animation_tree.get(\"parameters/playback\")
+
+#edit
+#signal interacted_with_npc
+
+func _ready() -> void:
+	update_animation_parameters(starting_direction)
+	#$NPCs.connect(\"area_entered\", self, \"_on_npc_area_entered\") #edit
+
+
+func _physics_process(delta: float) -> void:
+	#input direction
+	var input_direction = Vector2(
+		# positive value - negative value
+		Input.get_action_strength(\"right\") - Input.get_action_strength(\"left\"),
+		Input.get_action_strength(\"down\") - Input.get_action_strength(\"up\")
+	)
+	
+	update_animation_parameters(input_direction)
+	
+	#velocity
+	velocity = input_direction * move_speed
+	
+	#move character
+	move_and_slide()
+	
+	pick_new_state()
+	
+func update_animation_parameters(move_input : Vector2):
+	if (move_input != Vector2.ZERO):
+		animation_tree.set(\"parameters/Idle/blend_position\", move_input)
+		animation_tree.set(\"parameters/Walk/blend_position\", move_input)
+		
+#choose state based on what happened to the player
+func pick_new_state():
+	if(velocity != Vector2.ZERO):
+		state_machine.travel(\"Walk\")
+	else:
+		state_machine.travel(\"Idle\")
+
+#edit_________________________________________
+\"\"\"
+func _input(event):
+	if event.is_action_pressed(\"ui_select\"):
+		emit_signal(\"interacted_with_npc\")
+		
+func _on_interacted_with_npc(npc):
+	var conversation_screen = load(\"ConversationScreen.tscn\").instance()
+	conversation_screen.connect(\"_on_conversation_screen_opened\", self, \"_on_conversation_screen_opened\")
+	conversation_screen.popup_centered()
+	get_tree().current_scene.paused = true
+	conversation_screen.emit_signal(\"_on_conversation_screen_opened\", npc.name)
+
+func _on_npc_area_entered(area):
+	if area.name.startswith(\"NPC\"):
+		var npc = area.get_parent()
+		connect(\"interacted_with_npc\", area, \"_on_player_interacted\")
+\"\"\"
+"
+
+[sub_resource type="Animation" id="Animation_kwb4r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_u4b5x"]
+resource_name = "idle_down"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_rv0ij"]
+resource_name = "idle_left"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_eu858"]
+resource_name = "idle_up"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10]
+}
+
+[sub_resource type="Animation" id="Animation_fnxfe"]
+resource_name = "walk_down"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 2]
+}
+
+[sub_resource type="Animation" id="Animation_lohr6"]
+resource_name = "walk_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 5]
+}
+
+[sub_resource type="Animation" id="Animation_kkbvw"]
+resource_name = "walk_right"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6, 8]
+}
+
+[sub_resource type="Animation" id="Animation_tb0t3"]
+resource_name = "walk_up"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [9, 11]
+}
+
+[sub_resource type="Animation" id="Animation_ny2rh"]
+resource_name = "idle_right"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w37jn"]
+_data = {
+"RESET": SubResource("Animation_kwb4r"),
+"idle_down": SubResource("Animation_u4b5x"),
+"idle_left": SubResource("Animation_rv0ij"),
+"idle_right": SubResource("Animation_ny2rh"),
+"idle_up": SubResource("Animation_eu858"),
+"walk_down": SubResource("Animation_fnxfe"),
+"walk_left": SubResource("Animation_lohr6"),
+"walk_right": SubResource("Animation_kkbvw"),
+"walk_up": SubResource("Animation_tb0t3")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2oxnj"]
+animation = &"idle_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d68aw"]
+animation = &"idle_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7lgdp"]
+animation = &"idle_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3yps6"]
+animation = &"idle_left"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_53row"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_2oxnj")
+blend_point_0/pos = Vector2(0, 1.1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_d68aw")
+blend_point_1/pos = Vector2(0, -1.1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_7lgdp")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_3yps6")
+blend_point_3/pos = Vector2(-1, 0)
+min_space = Vector2(-1, -1.1)
+max_space = Vector2(1, 1.1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qt2vj"]
+animation = &"walk_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_21o5w"]
+animation = &"walk_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xciqq"]
+animation = &"walk_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qam75"]
+animation = &"walk_left"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_shxjj"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_qt2vj")
+blend_point_0/pos = Vector2(0, 1.1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_21o5w")
+blend_point_1/pos = Vector2(0, -1.1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_xciqq")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_qam75")
+blend_point_3/pos = Vector2(-1, 0)
+min_space = Vector2(-1, -1.1)
+max_space = Vector2(1, 1.1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kdo1y"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s6dx8"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n8ls3"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dor11"]
+states/Idle/node = SubResource("AnimationNodeBlendSpace2D_53row")
+states/Idle/position = Vector2(315, 100)
+states/Walk/node = SubResource("AnimationNodeBlendSpace2D_shxjj")
+states/Walk/position = Vector2(469, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_kdo1y"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_s6dx8"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_n8ls3")]
+
+[sub_resource type="AnimationNodeStateMachinePlayback" id="AnimationNodeStateMachinePlayback_2brkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7bgj"]
+size = Vector2(15, 9)
+
+[node name="Player2" type="CharacterBody2D"]
+script = SubResource("GDScript_dx60b")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_qrajg")
+hframes = 3
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Sprite2D")
+libraries = {
+"": SubResource("AnimationLibrary_w37jn")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_dor11")
+anim_player = NodePath("../AnimationPlayer")
+parameters/playback = SubResource("AnimationNodeStateMachinePlayback_2brkg")
+parameters/Idle/blend_position = Vector2(-0.00431406, 0.95509)
+parameters/Walk/blend_position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 11.5)
+shape = SubResource("RectangleShape2D_h7bgj")

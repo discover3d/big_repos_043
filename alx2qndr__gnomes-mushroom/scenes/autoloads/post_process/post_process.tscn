@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://chb0dwl05qinw"]
+
+[ext_resource type="Shader" path="res://assets/shaders/chromatic_aberration.gdshader" id="1_adlwk"]
+[ext_resource type="Script" path="res://scenes/autoloads/post_process/post_process.gd" id="1_uah0e"]
+[ext_resource type="Shader" path="res://assets/shaders/graine.gdshader" id="2_vqndj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05u3u"]
+shader = ExtResource("1_adlwk")
+shader_parameter/red_displacement = Vector2(2, 0)
+shader_parameter/green_displacement = Vector2(0, 0)
+shader_parameter/blue_displacement = Vector2(-2, 0)
+shader_parameter/height = 0.7
+shader_parameter/width = 0.5
+shader_parameter/fade = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iyydw"]
+shader = ExtResource("2_vqndj")
+shader_parameter/strength = 16.0
+
+[node name="PostProcess" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_uah0e")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ChromaticAberration" type="ColorRect" parent="Control"]
+material = SubResource("ShaderMaterial_05u3u")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Graine" type="ColorRect" parent="Control"]
+material = SubResource("ShaderMaterial_iyydw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

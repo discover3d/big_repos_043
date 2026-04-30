@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dorx5tqgl84iq"]
+
+[ext_resource type="Script" path="res://SlotFlood.gd" id="1_gmyqv"]
+[ext_resource type="Texture2D" uid="uid://qu246hby46l8" path="res://flood/SlotFlood.png" id="2_3d60c"]
+
+[node name="SlotFlood" type="Node2D"]
+script = ExtResource("1_gmyqv")
+
+[node name="SlotFlood" type="Sprite2D" parent="."]
+position = Vector2(66.125, 80)
+scale = Vector2(0.484694, 0.447242)
+texture = ExtResource("2_3d60c")

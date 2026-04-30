@@ -1,0 +1,379 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://Res/Images/Icon/AI对话框.png" type="Texture" id=1]
+[ext_resource path="res://Res/Images/Icon/按钮3.png" type="Texture" id=3]
+[ext_resource path="res://Res/Images/Icon/671ca5b0eb411249dc9110f18fc4ebf.png" type="Texture" id=4]
+[ext_resource path="res://Res/Images/Icon/按钮4.png" type="Texture" id=5]
+[ext_resource path="res://Res/Images/Icon/1.png" type="Texture" id=6]
+[ext_resource path="res://Res/Scripts/AI/ModifyPlay.gd" type="Script" id=7]
+[ext_resource path="res://Res/Scripts/AI/ModifyPlayHintBtn.gd" type="Script" id=9]
+[ext_resource path="res://Res/Font/arial.ttf" type="DynamicFontData" id=10]
+
+[sub_resource type="DynamicFont" id=1]
+size = 40
+use_filter = true
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 40
+use_filter = true
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 40
+use_filter = true
+font_data = ExtResource( 10 )
+
+[node name="ModifyPlay" type="VBoxContainer"]
+margin_right = 1080.0
+margin_bottom = 904.0
+custom_constants/separation = 20
+script = ExtResource( 7 )
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="."]
+margin_right = 1080.0
+margin_bottom = 480.0
+rect_min_size = Vector2( 0, 480 )
+texture = ExtResource( 1 )
+patch_margin_left = 9
+patch_margin_top = 21
+patch_margin_right = 10
+patch_margin_bottom = 24
+
+[node name="Label" type="Label" parent="NinePatchRect3"]
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+margin_left = 27.0
+margin_top = 22.0
+margin_right = -35.9996
+margin_bottom = 111.0
+custom_fonts/font = SubResource( 1 )
+text = "Welcome back! How was the experience? You can play again or modify it."
+valign = 1
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="TextureRect3" type="TextureRect" parent="NinePatchRect3"]
+self_modulate = Color( 0.913725, 0.87451, 0.87451, 1 )
+anchor_left = 0.0305556
+anchor_top = 0.270833
+anchor_right = 0.971296
+anchor_bottom = 0.279167
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="bg4" type="HBoxContainer" parent="NinePatchRect3"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -477.0
+margin_top = 159.0
+margin_right = 473.0
+margin_bottom = 359.0
+alignment = 1
+
+[node name="b1" type="TextureButton" parent="NinePatchRect3/bg4"]
+margin_left = 375.0
+margin_right = 575.0
+margin_bottom = 200.0
+rect_min_size = Vector2( 200, 0 )
+texture_normal = ExtResource( 6 )
+expand = true
+
+[node name="bg5" type="HBoxContainer" parent="NinePatchRect3"]
+visible = false
+anchor_left = 0.44
+anchor_right = 0.5
+margin_left = -472.0
+margin_top = 388.0
+margin_right = 478.0
+margin_bottom = 444.0
+alignment = 1
+
+[node name="Play" type="TextureButton" parent="NinePatchRect3"]
+margin_left = 153.0
+margin_top = 356.0
+margin_right = 520.0
+margin_bottom = 481.0
+texture_normal = ExtResource( 5 )
+expand = true
+
+[node name="Change" type="TextureButton" parent="NinePatchRect3"]
+margin_left = 532.0
+margin_top = 319.0
+margin_right = 947.0
+margin_bottom = 496.0
+texture_normal = ExtResource( 3 )
+texture_pressed = ExtResource( 3 )
+texture_hover = ExtResource( 3 )
+texture_disabled = ExtResource( 3 )
+texture_focused = ExtResource( 3 )
+expand = true
+
+[node name="Hint" type="VBoxContainer" parent="."]
+visible = false
+margin_top = 500.0
+margin_right = 1080.0
+margin_bottom = 940.0
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="Hint"]
+margin_right = 1080.0
+margin_bottom = 440.0
+rect_min_size = Vector2( 0, 440 )
+texture = ExtResource( 1 )
+patch_margin_left = 9
+patch_margin_top = 21
+patch_margin_right = 10
+patch_margin_bottom = 24
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect3"]
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+margin_left = 29.5
+margin_top = 28.195
+margin_right = -29.5
+margin_bottom = 88.195
+rect_pivot_offset = Vector2( 714.5, 45.805 )
+custom_fonts/font = SubResource( 2 )
+text = "Sure！Here are some things to try..."
+valign = 1
+
+[node name="bg4" type="VBoxContainer" parent="Hint/NinePatchRect3"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -475.0
+margin_top = 130.0
+margin_right = 475.0
+margin_bottom = 130.0
+custom_constants/separation = 35
+
+[node name="H1" type="Button" parent="Hint/NinePatchRect3/bg4"]
+margin_right = 950.0
+margin_bottom = 20.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="TextureRect4" type="TextureRect" parent="Hint/NinePatchRect3/bg4/H1"]
+self_modulate = Color( 0.913725, 0.87451, 0.87451, 1 )
+anchor_left = 0.115789
+anchor_top = 0.47959
+anchor_right = 1.0
+anchor_bottom = 0.47959
+margin_left = -135.0
+margin_top = -54.5
+margin_right = 28.0
+margin_bottom = -48.4999
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect3/bg4/H1"]
+self_modulate = Color( 0.129412, 0.654902, 0.27451, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( 710, 49 )
+custom_fonts/font = SubResource( 3 )
+text = "list objects"
+valign = 1
+
+[node name="H2" type="Button" parent="Hint/NinePatchRect3/bg4"]
+margin_top = 55.0
+margin_right = 950.0
+margin_bottom = 75.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect3/bg4/H2"]
+self_modulate = Color( 0.129412, 0.654902, 0.27451, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -1.0
+margin_bottom = -1.0
+custom_fonts/font = SubResource( 3 )
+text = "list recipes"
+valign = 1
+
+[node name="H3" type="Button" parent="Hint/NinePatchRect3/bg4"]
+margin_top = 110.0
+margin_right = 950.0
+margin_bottom = 130.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect3/bg4/H3"]
+self_modulate = Color( 0.129412, 0.654902, 0.27451, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "show the odds of object spawning"
+valign = 1
+
+[node name="H4" type="Button" parent="Hint/NinePatchRect3/bg4"]
+margin_top = 165.0
+margin_right = 950.0
+margin_bottom = 185.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect3/bg4/H4"]
+self_modulate = Color( 0.129412, 0.654902, 0.27451, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "Customize skins for objects"
+valign = 1
+
+[node name="H5" type="Button" parent="Hint/NinePatchRect3/bg4"]
+margin_top = 220.0
+margin_right = 950.0
+margin_bottom = 240.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect3/bg4/H5"]
+self_modulate = Color( 0.129412, 0.654902, 0.27451, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "Set win condition"
+valign = 1
+
+[node name="NinePatchRect4" type="NinePatchRect" parent="Hint"]
+visible = false
+margin_top = 444.0
+margin_right = 1080.0
+margin_bottom = 884.0
+rect_min_size = Vector2( 0, 440 )
+texture = ExtResource( 1 )
+patch_margin_left = 9
+patch_margin_top = 21
+patch_margin_right = 10
+patch_margin_bottom = 24
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect4"]
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+margin_left = 29.5
+margin_top = 28.195
+margin_right = -29.5
+margin_bottom = 88.195
+rect_pivot_offset = Vector2( 714.5, 45.805 )
+custom_fonts/font = SubResource( 2 )
+text = "Create your own prompts for the ideas below："
+valign = 1
+
+[node name="bg4" type="VBoxContainer" parent="Hint/NinePatchRect4"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -475.0
+margin_top = 130.0
+margin_right = 475.0
+margin_bottom = 130.0
+custom_constants/separation = 35
+
+[node name="H1" type="Button" parent="Hint/NinePatchRect4/bg4"]
+visible = false
+margin_right = 950.0
+margin_bottom = 20.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="TextureRect4" type="TextureRect" parent="Hint/NinePatchRect4/bg4/H1"]
+self_modulate = Color( 0.913725, 0.87451, 0.87451, 1 )
+anchor_left = 0.115789
+anchor_top = 0.47959
+anchor_right = 1.0
+anchor_bottom = 0.47959
+margin_left = -135.0
+margin_top = -54.5
+margin_right = 28.0
+margin_bottom = -48.4999
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect4/bg4/H1"]
+self_modulate = Color( 0.541176, 0.541176, 0.541176, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( 710, 49 )
+custom_fonts/font = SubResource( 3 )
+text = "Add enemies"
+valign = 1
+
+[node name="H2" type="Button" parent="Hint/NinePatchRect4/bg4"]
+visible = false
+margin_top = 55.0
+margin_right = 950.0
+margin_bottom = 75.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect4/bg4/H2"]
+self_modulate = Color( 0.541176, 0.541176, 0.541176, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -1.0
+margin_bottom = -1.0
+custom_fonts/font = SubResource( 3 )
+text = "Customize the skins for food"
+valign = 1
+
+[node name="H3" type="Button" parent="Hint/NinePatchRect4/bg4"]
+visible = false
+margin_top = 110.0
+margin_right = 950.0
+margin_bottom = 130.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect4/bg4/H3"]
+self_modulate = Color( 0.541176, 0.541176, 0.541176, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "Add weapons"
+valign = 1
+
+[node name="H4" type="Button" parent="Hint/NinePatchRect4/bg4"]
+visible = false
+margin_top = 168.0
+margin_right = 950.0
+margin_bottom = 217.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect4/bg4/H4"]
+self_modulate = Color( 0.541176, 0.541176, 0.541176, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "Add a win condition"
+valign = 1
+
+[node name="H5" type="Button" parent="Hint/NinePatchRect4/bg4"]
+visible = false
+margin_top = 224.0
+margin_right = 950.0
+margin_bottom = 273.0
+flat = true
+script = ExtResource( 9 )
+
+[node name="Label" type="Label" parent="Hint/NinePatchRect4/bg4/H5"]
+self_modulate = Color( 0.541176, 0.541176, 0.541176, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "Edit obstacles"
+valign = 1

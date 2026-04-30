@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bi4nie5ctrsim"]
+
+[ext_resource type="Texture2D" uid="uid://cqjtggm0bwia3" path="res://assets/images/textures/check.png" id="1_1bjcp"]
+
+[resource]
+albedo_texture = ExtResource("1_1bjcp")
+metallic_specular = 1.0
+roughness = 0.6
+uv1_triplanar = true
+uv1_triplanar_sharpness = 90.0

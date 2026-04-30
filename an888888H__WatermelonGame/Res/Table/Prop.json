@@ -1,0 +1,46 @@
+[
+	{
+		"id": 0,
+		"name": "Bomb",
+		"pic": "res://Res/Images/Prop/bomb.png",
+		"size": 0.2,
+		"area": 1,
+		"level": 0,
+		"score": 0,
+		"weight": 0,
+		"count": 3
+	},
+	{
+		"id": 1,
+		"name": "Swap Card",
+		"pic": "res://Res/Images/Prop/swap card.png",
+		"size": 0.1,
+		"area": 1,
+		"level": 0,
+		"score": 0,
+		"weight": 0,
+		"count": 3
+	},
+	{
+		"id": 2,
+		"name": "Lightning",
+		"pic": "res://Res/Images/Prop/lightning.png",
+		"size": 0.2,
+		"area": 50,
+		"level": 0,
+		"score": 0,
+		"weight": 0,
+		"count": 3
+	},
+	{
+		"id": 3,
+		"name": "Freeze",
+		"pic": "res://Res/Images/Prop/freeze.png",
+		"size": 0.2,
+		"area": 10,
+		"level": 0,
+		"score": 0,
+		"weight": 0,
+		"count": 3
+	}
+]

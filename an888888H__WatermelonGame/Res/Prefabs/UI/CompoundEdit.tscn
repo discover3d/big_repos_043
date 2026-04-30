@@ -1,0 +1,162 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Res/Images/Chat/Bg.png" type="Texture" id=1]
+[ext_resource path="res://Res/Images/Chat/Close.png" type="Texture" id=2]
+[ext_resource path="res://Res/Scripts/UI/CompoundEdit.gd" type="Script" id=3]
+[ext_resource path="res://Res/Images/Icon/btn_green.png" type="Texture" id=5]
+[ext_resource path="res://Res/Images/Icon/panel_popup.png" type="Texture" id=6]
+[ext_resource path="res://Res/Images/Icon/panel_iconBg.png" type="Texture" id=7]
+[ext_resource path="res://Res/Font/arial.ttf" type="DynamicFontData" id=8]
+
+[sub_resource type="DynamicFont" id=56]
+size = 60
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+use_filter = true
+extra_spacing_char = 3
+font_data = ExtResource( 8 )
+
+[sub_resource type="DynamicFont" id=59]
+size = 60
+font_data = ExtResource( 8 )
+
+[node name="CompoundEdit" type="Panel"]
+self_modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 3 )
+
+[node name="Panel" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -540.0
+margin_top = -368.0
+margin_right = 541.0
+margin_bottom = 960.0
+texture = ExtResource( 6 )
+patch_margin_left = 40
+patch_margin_top = 50
+patch_margin_right = 38
+
+[node name="Label" type="Label" parent="Panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -287.5
+margin_top = 9.0
+margin_right = 287.5
+margin_bottom = 114.0
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = SubResource( 56 )
+text = "Choose materials"
+align = 1
+valign = 1
+
+[node name="TextureRect" type="TextureRect" parent="Panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -485.0
+margin_top = 144.0
+margin_right = 485.0
+margin_bottom = 298.0
+texture = ExtResource( 1 )
+expand = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/separation = 50
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Panel/TextureRect/HBoxContainer2"]
+visible = false
+margin_left = 410.0
+margin_right = 560.0
+margin_bottom = 154.0
+rect_min_size = Vector2( 150, 150 )
+texture = ExtResource( 7 )
+expand = true
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/TextureRect/HBoxContainer2"]
+visible = false
+margin_left = 210.0
+margin_right = 360.0
+margin_bottom = 154.0
+rect_min_size = Vector2( 150, 150 )
+texture = ExtResource( 7 )
+expand = true
+
+[node name="TextureRect3" type="TextureRect" parent="Panel/TextureRect/HBoxContainer2"]
+visible = false
+margin_left = 410.0
+margin_right = 560.0
+margin_bottom = 154.0
+rect_min_size = Vector2( 150, 150 )
+texture = ExtResource( 7 )
+expand = true
+
+[node name="TextureRect4" type="TextureRect" parent="Panel/TextureRect/HBoxContainer2"]
+visible = false
+margin_left = 610.0
+margin_right = 760.0
+margin_bottom = 154.0
+rect_min_size = Vector2( 150, 150 )
+texture = ExtResource( 7 )
+expand = true
+
+[node name="TextureRect5" type="TextureRect" parent="Panel/TextureRect/HBoxContainer2"]
+visible = false
+margin_left = 810.0
+margin_right = 960.0
+margin_bottom = 154.0
+rect_min_size = Vector2( 150, 150 )
+texture = ExtResource( 7 )
+expand = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 33.0
+margin_top = 27.0
+margin_right = -31.0
+margin_bottom = -27.0
+custom_constants/separation = 100
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel"]
+margin_left = 64.0
+margin_top = 370.0
+margin_right = 1044.0
+margin_bottom = 997.0
+
+[node name="GridContainer" type="GridContainer" parent="Panel/ScrollContainer"]
+custom_constants/vseparation = 90
+custom_constants/hseparation = 60
+columns = 5
+
+[node name="Cancel" type="Button" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -113.0
+margin_top = 26.0
+margin_right = -33.0
+margin_bottom = 95.0
+icon = ExtResource( 2 )
+flat = true
+icon_align = 1
+expand_icon = true
+
+[node name="OK" type="Button" parent="Panel"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -303.5
+margin_top = -268.0
+margin_right = 303.5
+margin_bottom = -56.0
+custom_fonts/font = SubResource( 59 )
+text = "Sure"
+icon = ExtResource( 5 )
+flat = true
+icon_align = 1

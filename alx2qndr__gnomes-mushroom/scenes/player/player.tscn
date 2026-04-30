@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyibgwlbs0g4h"]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_brvy1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nldey"]
+radius = 0.3
+height = 1.0
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+script = ExtResource("1_brvy1")
+
+[node name="CoyotTimer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+
+[node name="Head" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Camera" type="Camera3D" parent="Head"]
+current = true
+fov = 105.0
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Head/Camera"]
+current = true
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_nldey")
+
+[connection signal="timeout" from="CoyotTimer" to="." method="_on_coyot_timer_timeout"]

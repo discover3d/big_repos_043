@@ -1,0 +1,229 @@
+[gd_scene load_steps=16 format=2]
+
+[ext_resource path="res://Res/Images/GameRating/底板.png" type="Texture" id=1]
+[ext_resource path="res://Res/Images/GameRating/表情/轻松.png" type="Texture" id=2]
+[ext_resource path="res://Res/Images/GameRating/表情/抓狂.png" type="Texture" id=3]
+[ext_resource path="res://Res/Images/GameRating/按钮.png" type="Texture" id=4]
+[ext_resource path="res://Res/Images/GameRating/表情/无聊.png" type="Texture" id=5]
+[ext_resource path="res://Res/Images/GameRating/实五角星.png" type="Texture" id=6]
+[ext_resource path="res://Res/Images/GameRating/空五角星.png" type="Texture" id=7]
+[ext_resource path="res://Res/Images/GameRating/表情/沉思.png" type="Texture" id=8]
+[ext_resource path="res://Res/Images/GameRating/表情/笑脸.png" type="Texture" id=9]
+[ext_resource path="res://Res/Font/arial.ttf" type="DynamicFontData" id=10]
+[ext_resource path="res://Res/Scripts/GameRating/GameRating.gd" type="Script" id=11]
+[ext_resource path="res://Res/Images/GameRating/表情/期待.png" type="Texture" id=12]
+
+[sub_resource type="DynamicFont" id=8]
+size = 26
+use_filter = true
+font_data = ExtResource( 10 )
+
+[sub_resource type="StyleBoxEmpty" id=10]
+
+[sub_resource type="DynamicFont" id=9]
+use_filter = true
+font_data = ExtResource( 10 )
+
+[node name="GameRating" type="Node2D"]
+script = ExtResource( 11 )
+
+[node name="BG" type="TextureRect" parent="."]
+margin_left = 705.0
+margin_top = 1653.0
+margin_right = 1079.0
+margin_bottom = 1774.0
+texture = ExtResource( 1 )
+expand = true
+
+[node name="CallWord" type="Label" parent="BG"]
+anchor_right = 1.0
+margin_bottom = 45.0
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = SubResource( 8 )
+text = "-"
+align = 1
+valign = 1
+
+[node name="Score" type="Control" parent="BG"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -187.0
+margin_top = -23.0
+margin_right = 188.0
+margin_bottom = 20.0
+
+[node name="S1" type="Button" parent="BG/Score"]
+margin_left = 46.0
+margin_top = -3.5
+margin_right = 94.0
+margin_bottom = 44.5
+custom_styles/focus = SubResource( 10 )
+icon = ExtResource( 7 )
+flat = true
+expand_icon = true
+
+[node name="Selected" type="TextureRect" parent="BG/Score/S1"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 5.0
+margin_top = 6.5
+margin_right = 5.0
+margin_bottom = 6.5
+texture = ExtResource( 6 )
+
+[node name="S2" type="Button" parent="BG/Score"]
+margin_left = 91.0
+margin_top = -3.0
+margin_right = 139.0
+margin_bottom = 45.0
+custom_styles/focus = SubResource( 10 )
+icon = ExtResource( 7 )
+flat = true
+expand_icon = true
+
+[node name="Selected" type="TextureRect" parent="BG/Score/S2"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 5.0
+margin_top = 6.5
+margin_right = 5.0
+margin_bottom = 6.5
+texture = ExtResource( 6 )
+
+[node name="S3" type="Button" parent="BG/Score"]
+margin_left = 139.0
+margin_top = -3.0
+margin_right = 187.0
+margin_bottom = 45.0
+custom_styles/focus = SubResource( 10 )
+icon = ExtResource( 7 )
+flat = true
+expand_icon = true
+
+[node name="Selected" type="TextureRect" parent="BG/Score/S3"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 5.0
+margin_top = 6.5
+margin_right = 5.0
+margin_bottom = 6.5
+texture = ExtResource( 6 )
+
+[node name="S4" type="Button" parent="BG/Score"]
+margin_left = 187.0
+margin_top = -3.0
+margin_right = 235.0
+margin_bottom = 45.0
+custom_styles/focus = SubResource( 10 )
+icon = ExtResource( 7 )
+flat = true
+expand_icon = true
+
+[node name="Selected" type="TextureRect" parent="BG/Score/S4"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 5.0
+margin_top = 6.5
+margin_right = 5.0
+margin_bottom = 6.5
+texture = ExtResource( 6 )
+
+[node name="S5" type="Button" parent="BG/Score"]
+margin_left = 235.0
+margin_top = -3.0
+margin_right = 283.0
+margin_bottom = 45.0
+custom_styles/focus = SubResource( 10 )
+icon = ExtResource( 7 )
+flat = true
+expand_icon = true
+
+[node name="Selected" type="TextureRect" parent="BG/Score/S5"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 5.0
+margin_top = 6.5
+margin_right = 5.0
+margin_bottom = 6.5
+texture = ExtResource( 6 )
+
+[node name="Expression" type="Control" parent="BG/Score"]
+margin_left = 299.0
+margin_right = 347.0
+margin_bottom = 48.0
+
+[node name="SuperEasy" type="TextureRect" parent="BG/Score/Expression"]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 5 )
+
+[node name="Easy" type="TextureRect" parent="BG/Score/Expression"]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 2 )
+
+[node name="JustRight" type="TextureRect" parent="BG/Score/Expression"]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 9 )
+
+[node name="Hard" type="TextureRect" parent="BG/Score/Expression"]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 8 )
+
+[node name="Impossible" type="TextureRect" parent="BG/Score/Expression"]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 3 )
+
+[node name="LookForward" type="TextureRect" parent="BG/Score/Expression"]
+margin_right = 48.0
+margin_bottom = 48.0
+texture = ExtResource( 12 )
+
+[node name="Confirm" type="TextureButton" parent="BG"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -57.0
+margin_top = -34.0
+margin_right = 57.0
+texture_normal = ExtResource( 4 )
+expand = true
+
+[node name="Label" type="Label" parent="BG/Confirm"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 9 )
+text = "Just right"
+align = 1
+valign = 1
+
+[node name="Prompts" type="Label" parent="BG"]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -187.0
+margin_top = -45.0
+margin_right = 187.0
+custom_colors/font_color = Color( 0, 1, 0, 1 )
+custom_fonts/font = SubResource( 8 )
+text = "Thank you!"
+align = 1
+valign = 1

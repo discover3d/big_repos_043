@@ -1,0 +1,198 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://Res/Images/GameIcon/img_result_win_02.png" type="Texture" id=1]
+[ext_resource path="res://Res/Font/arial.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://Res/Scripts/UI/AppTip.gd" type="Script" id=3]
+[ext_resource path="res://Res/Images/GameIcon/img_result_lose.png" type="Texture" id=9]
+[ext_resource path="res://Res/Images/GameIcon/编组 14.png" type="Texture" id=10]
+[ext_resource path="res://Res/Images/GameIcon/img_result_win_01.png" type="Texture" id=11]
+
+[sub_resource type="DynamicFont" id=2]
+size = 80
+font_data = ExtResource( 2 )
+
+[sub_resource type="StyleBoxFlat" id=47]
+bg_color = Color( 0.752941, 0.74902, 0.792157, 1 )
+
+[sub_resource type="DynamicFont" id=48]
+size = 30
+use_filter = true
+font_data = ExtResource( 2 )
+
+[sub_resource type="StyleBoxFlat" id=49]
+bg_color = Color( 0.403922, 0.352941, 0.694118, 1 )
+
+[sub_resource type="StyleBoxFlat" id=50]
+bg_color = Color( 0.866667, 0.623529, 0.156863, 1 )
+
+[sub_resource type="StyleBoxFlat" id=51]
+bg_color = Color( 0.443137, 0.796078, 0.415686, 1 )
+
+[node name="AppTip" type="TextureRect"]
+self_modulate = Color( 0, 0, 0, 0 )
+light_mask = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 10 )
+expand = true
+script = ExtResource( 3 )
+
+[node name="bg" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -317.0
+margin_top = -220.0
+margin_right = 334.0
+margin_bottom = 195.0
+texture = ExtResource( 10 )
+expand = true
+
+[node name="Win" type="TextureRect" parent="bg"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -289.5
+margin_top = -315.0
+margin_right = 289.5
+margin_bottom = 114.0
+texture = ExtResource( 11 )
+expand = true
+
+[node name="TextureRect" type="TextureRect" parent="bg/Win"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -378.5
+margin_right = 378.5
+margin_bottom = 215.0
+texture = ExtResource( 1 )
+expand = true
+
+[node name="Lose" type="TextureRect" parent="bg"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -349.5
+margin_top = -292.0
+margin_right = 349.5
+margin_bottom = 84.0
+texture = ExtResource( 9 )
+expand = true
+
+[node name="Label" type="Label" parent="bg"]
+visible = false
+anchor_right = 1.0
+margin_bottom = 84.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_shadow = Color( 0.886275, 0.882353, 0.231373, 1 )
+custom_constants/shadow_offset_x = -2
+custom_constants/shadow_as_outline = 0
+custom_fonts/font = SubResource( 2 )
+text = "pause"
+align = 1
+valign = 1
+
+[node name="Quit" type="Button" parent="bg"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 75.0
+margin_top = 134.0
+margin_right = 257.0
+margin_bottom = 211.0
+
+[node name="Panel" type="Panel" parent="bg/Quit"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = SubResource( 47 )
+
+[node name="Label" type="Label" parent="bg/Quit"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 0.282353, 0.282353, 0.282353, 1 )
+custom_fonts/font = SubResource( 48 )
+text = "Quit"
+align = 1
+valign = 1
+
+[node name="Restart" type="Button" parent="bg"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 75.0
+margin_top = 271.0
+margin_right = 257.0
+margin_bottom = 348.0
+
+[node name="Panel" type="Panel" parent="bg/Restart"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = SubResource( 49 )
+
+[node name="Label" type="Label" parent="bg/Restart"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 48 )
+text = "Restart"
+align = 1
+valign = 1
+
+[node name="AnotherGames" type="Button" parent="bg"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 321.0
+margin_top = 134.0
+margin_right = 591.0
+margin_bottom = 211.0
+disabled = true
+
+[node name="Panel" type="Panel" parent="bg/AnotherGames"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = SubResource( 50 )
+
+[node name="Label" type="Label" parent="bg/AnotherGames"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 48 )
+text = "Try another games"
+align = 1
+valign = 1
+
+[node name="Panel2" type="Panel" parent="bg/AnotherGames"]
+self_modulate = Color( 0, 0, 0, 0.552941 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = SubResource( 50 )
+
+[node name="SimilarGames" type="Button" parent="bg"]
+self_modulate = Color( 1, 1, 1, 0 )
+margin_left = 321.0
+margin_top = 271.0
+margin_right = 591.0
+margin_bottom = 348.0
+disabled = true
+
+[node name="Panel" type="Panel" parent="bg/SimilarGames"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = SubResource( 51 )
+
+[node name="Label" type="Label" parent="bg/SimilarGames"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 48 )
+text = "Try similar games"
+align = 1
+valign = 1
+
+[node name="Panel3" type="Panel" parent="bg/SimilarGames"]
+self_modulate = Color( 0, 0, 0, 0.552941 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+custom_styles/panel = SubResource( 50 )

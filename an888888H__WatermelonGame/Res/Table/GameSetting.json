@@ -1,0 +1,18 @@
+{
+	"bg": "res://Res/Images/Bg/1_1.png",
+	"bg_music": "res://Res/Music/Feeling.mp3",
+	"bg_music_type": 1,
+	"bg_music_enable": true,
+	"game_timer_enable": false,
+	"countdown_time": 60,
+	"game_mode": 0,
+	"winning_condition_enable": false,
+	"winning_condition": 0,
+	"winning_score": 200,
+	"winning_combination": "K",
+	"winning_combination_count": 1,
+	"death_line": 800,
+	"drop_count": 1,
+	"enable_winning_condition": false,
+	"gravity_scale": 50
+}

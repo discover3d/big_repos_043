@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://bc0b7rkqr2vcq"]
+
+[ext_resource type="Script" path="res://bullets/bullet.gd" id="1_kec4k"]
+[ext_resource type="Texture2D" uid="uid://tbobrslot2us" path="res://bullets/slash_bullet/slash_bullet.png" id="2_6yh81"]
+[ext_resource type="PackedScene" uid="uid://cxfiuhgots5lg" path="res://hitboxes/Hitbox.tscn" id="3_n5uxa"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nghvm"]
+radius = 19.0
+height = 58.0
+
+[sub_resource type="Animation" id="Animation_re3lr"]
+resource_name = "animate_bullet"
+length = 0.1
+loop_mode = 2
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_hog1d"]
+resource_name = "bullet_enter"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hs3ly"]
+resource_name = "bullet_exit"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ocw25"]
+_data = {
+"animate_bullet": SubResource("Animation_re3lr"),
+"bullet_enter": SubResource("Animation_hog1d"),
+"bullet_exit": SubResource("Animation_hs3ly")
+}
+
+[node name="slash_bullet" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_kec4k")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(19, -1)
+texture = ExtResource("2_6yh81")
+hframes = 3
+frame = 1
+
+[node name="Hitbox" parent="." instance=ExtResource("3_n5uxa")]
+position = Vector2(13, -1)
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="Hitbox" index="0"]
+position = Vector2(10, 2)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_nghvm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ocw25")
+}
+
+[editable path="Hitbox"]

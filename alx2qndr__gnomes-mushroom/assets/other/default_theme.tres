@@ -1,0 +1,30 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://tnnv4kuv4cpe"]
+
+[ext_resource type="FontFile" uid="uid://q7ymkp66uyly" path="res://assets/fonts/min_sans.otf" id="1_wt78x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lmslj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fj6h"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 16
+expand_margin_left = 16.0
+expand_margin_right = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jcrdh"]
+
+[resource]
+default_font = ExtResource("1_wt78x")
+default_font_size = 24
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_lmslj")
+Button/styles/focus = SubResource("StyleBoxFlat_8fj6h")
+Button/styles/hover = SubResource("StyleBoxFlat_8fj6h")
+Button/styles/normal = SubResource("StyleBoxEmpty_jcrdh")

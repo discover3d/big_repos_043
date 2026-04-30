@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Rom.mp3-ab958c55a41755a822414ab006bf2a47.mp3str"
+
+[deps]
+
+source_file="res://Res/Music/Rom.mp3"
+dest_files=[ "res://.import/Rom.mp3-ab958c55a41755a822414ab006bf2a47.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,3 @@
+[submodule "PlayGo_Game_CommonLibrary"]
+	path = PlayGo_Game_CommonLibrary
+	url = git@github.com:east-and-west-magic/PlayGo_Game_CommonLibrary.git

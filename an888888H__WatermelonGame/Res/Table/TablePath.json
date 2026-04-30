@@ -1,0 +1,16 @@
+{
+	"config": "res://Res/Table/Config.json",
+	"user_config": "/SBW/Config.json",
+	"watermelon": "res://Res/Table/Watermelon.json",
+	"user_watermelon": "/SBW/Watermelon.json",
+	"prop": "res://Res/Table/Prop.json",
+	"user_prop": "/SBW/Prop.json",
+	"game_setting": "res://Res/Table/GameSetting.json",
+	"user_game_setting": "/SBW/GameSetting.json",
+	"compound_watermelon": "res://Res/Table/CompoundWatermelon.json",
+	"user_compound_watermelon": "/SBW/CompoundWatermelon.json",
+	"watermelon_pool": "res://Res/Table/WatermelonPool.json",
+	"user_watermelon_pool": "/SBW/WatermelonPool.json",
+	"help_info": "res://Res/Table/help_info.json",
+	"sharing_set": "res://Res/Table/SharingSet.json"
+}
